@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec7bcbe571bf4c60a067b161536b84f9, type: 3}
+  m_Name: Shop
+  m_EditorClassIdentifier: 
+  _collection:
+  - id: Sword
+    item:
+      itemId: Sword
+      count: 1
+    price:
+      itemId: Coin
+      count: 10
+    info: shop_sword_info
+  - id: Pearl
+    item:
+      itemId: Pearl
+      count: 1
+    price:
+      itemId: Coin
+      count: 5
+    info: shop_pearl_info
+  - id: Gem
+    item:
+      itemId: Gem
+      count: 1
+    price:
+      itemId: Coin
+      count: 50
+    info: shop_gem_info
+  - id: Heal Potion
+    item:
+      itemId: HealthPotion
+      count: 1
+    price:
+      itemId: Coin
+      count: 50
+    info: shop_healpot_info
+  - id: Small  Heal Potion
+    item:
+      itemId: HealthPotionSmall
+      count: 1
+    price:
+      itemId: Coin
+      count: 50
+    info: shop_healpot_info

@@ -11,6 +11,9 @@ namespace UI
 
         protected virtual void Start()
         {
+            // Close can be called before Start; do not show the window again.
+            if (animator != null) return;
+
             animator = GetComponent<Animator>();
             animator.updateMode = AnimatorUpdateMode.UnscaledTime;
             animator.SetTrigger(Show);
@@ -18,6 +21,12 @@ namespace UI
 
         public void Close()
         {
+            if (animator == null)
+            {
+                animator = GetComponent<Animator>();
+                animator.updateMode = AnimatorUpdateMode.UnscaledTime;
+            }
+
             animator.SetTrigger(Hide);
         }
 

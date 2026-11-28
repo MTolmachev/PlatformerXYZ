@@ -20,6 +20,20 @@
     { "key": "Health", "value": "Здоровье" },
     { "key": "Speed", "value": "Скорость" },
     { "key": "Range Damage", "value": "Урон в дальнем бою" },
-    { "key": "level-up", "value": "Улучшить" }
+    { "key": "level-up", "value": "Улучшить" },
+    { "key": "shop_title", "value": "Магазин" },
+    { "key": "shop_buy", "value": "Купить" },
+    { "key": "shop_price", "value": "Цена:" },
+    { "key": "shop_coins", "value": "Монеты: {0}" },
+    { "key": "shop_sword_info", "value": "Меч" },
+    { "key": "shop_pearl_info", "value": "Жемчужина" },
+    { "key": "shop_gem_info", "value": "Кристалл для улучшений" },
+    { "key": "shop_healpot_info", "value": "Зелье здоровья" },
+    { "key": "shop_healpotsmall_info", "value": "Малое зелье здоровья" },
+    { "key": "shop_healpotlarge_info", "value": "Большое зелье здоровья" },
+    { "key": "shop_purchased", "value": "Куплено!" },
+    { "key": "shop_inventory_full", "value": "Инвентарь заполнен" },
+    { "key": "shop_not_enough_money", "value": "Недостаточно монет" },
+    { "key": "shop_unavailable", "value": "Товар недоступен" }
   ]
 }

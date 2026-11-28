@@ -20,6 +20,20 @@
     { "key": "Health", "value": "Health" },
     { "key": "Speed", "value": "Speed" },
     { "key": "Range Damage", "value": "Range Damage" },
-    { "key": "level-up", "value": "Upgrade" }
+    { "key": "level-up", "value": "Upgrade" },
+    { "key": "shop_title", "value": "Shop" },
+    { "key": "shop_buy", "value": "Buy" },
+    { "key": "shop_price", "value": "Price:" },
+    { "key": "shop_coins", "value": "Coins: {0}" },
+    { "key": "shop_sword_info", "value": "Sword" },
+    { "key": "shop_pearl_info", "value": "Pearl" },
+    { "key": "shop_gem_info", "value": "Gem for upgrades" },
+    { "key": "shop_healpot_info", "value": "Heal potion" },
+    { "key": "shop_healpotsmall_info", "value": "Small heal potion" },
+    { "key": "shop_healpotlarge_info", "value": "Large Heal potion" },
+    { "key": "shop_purchased", "value": "Purchased!" },
+    { "key": "shop_inventory_full", "value": "Inventory is full" },
+    { "key": "shop_not_enough_money", "value": "Not enough coins" },
+    { "key": "shop_unavailable", "value": "Item unavailable" }
   ]
 }

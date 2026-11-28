@@ -20,24 +20,26 @@ namespace Creatures.Character
 
       public void OnJump(InputAction.CallbackContext context)
       {
-         if (context.performed) 
+         if (context.performed && Time.timeScale > 0f)
             hero.Jump();
       }
 
       public void OnInteract(InputAction.CallbackContext context)
       {
-         if (context.performed)
+         if (context.performed && Time.timeScale > 0f)
             hero.Interact();
       }
 
       public void OnAttackInput(InputAction.CallbackContext context)
       {
-         if (context.performed)
+         if (context.performed && Time.timeScale > 0f)
             hero.Attack();
       }
       
       public void OnThrow(InputAction.CallbackContext context)
       {
+         if (Time.timeScale == 0f) return;
+
          if (context.started)
             hero.StartThrowing();
 
@@ -47,7 +49,7 @@ namespace Creatures.Character
 
       public void OnUsePotion(InputAction.CallbackContext context)
       {
-         if (context.performed)
+         if (context.performed && Time.timeScale > 0f)
          {
             hero.UsePotion();
          }
@@ -63,7 +65,7 @@ namespace Creatures.Character
       
       public void OnNextItem(InputAction.CallbackContext context)
       {
-         if (context.performed)
+         if (context.performed && Time.timeScale > 0f)
          {
             hero.NextItem();
          }

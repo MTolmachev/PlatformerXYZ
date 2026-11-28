@@ -49,12 +49,10 @@ namespace Model.Data
 
         private bool AddToStack(string id, int value)
         {
-            var isFull = inventory.Count >= DefsFacade.I.Player.InventorySize;
+            if (!CanAdd(id, value)) return false;
             var item = GetItem(id);
             if (item == null)
             {
-                if (isFull) return false;
-
                 item = new InventoryItemData(id);
                 inventory.Add(item);
             }
@@ -65,8 +63,12 @@ namespace Model.Data
 
         private bool AddNonStack(string id, int value)
         {
-            var itemsLeft = DefsFacade.I.Player.InventorySize - inventory.Count;
-            value = Mathf.Min(itemsLeft, value);
+            var itemDef = DefsFacade.I.Items.Get(id);
+            if (itemDef.HasTag(ItemTag.Usable))
+            {
+                var itemsLeft = DefsFacade.I.Player.InventorySize - GetOccupiedSlots();
+                value = Mathf.Min(itemsLeft, value);
+            }
             if (value <= 0) return false;
 
             for (var i = 0; i < value; i++)
@@ -76,6 +78,32 @@ namespace Model.Data
             }
 
             return true;
+        }
+
+        public bool CanAdd(string id, int value)
+        {
+            if (value <= 0) return false;
+
+            var itemDef = DefsFacade.I.Items.Get(id);
+            if (itemDef.IsVoid) return false;
+            if (!itemDef.HasTag(ItemTag.Usable)) return true;
+
+            if (itemDef.HasTag(ItemTag.Stackable) && GetItem(id) != null)
+                return true;
+
+            var slotsRequired = itemDef.HasTag(ItemTag.Stackable) ? 1 : value;
+            return GetOccupiedSlots() + slotsRequired <= DefsFacade.I.Player.InventorySize;
+        }
+
+        private int GetOccupiedSlots()
+        {
+            var count = 0;
+            foreach (var item in inventory)
+            {
+                if (DefsFacade.I.Items.Get(item.Id).HasTag(ItemTag.Usable))
+                    count++;
+            }
+            return count;
         }
 
         public void Remove(string id, int value)

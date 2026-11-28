@@ -9078,6 +9078,40 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 2141461512}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2000000010
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5480624032103380802, guid: 170d78678be34bab9015e243676c5cb7,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 5480624032103380802, guid: 170d78678be34bab9015e243676c5cb7,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -25.28
+      objectReference: {fileID: 0}
+    - target: {fileID: 5480624032103380802, guid: 170d78678be34bab9015e243676c5cb7,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.53
+      objectReference: {fileID: 0}
+    - target: {fileID: 5480624032103380802, guid: 170d78678be34bab9015e243676c5cb7,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.62597656
+      objectReference: {fileID: 0}
+    - target: {fileID: 5480624032103380805, guid: 170d78678be34bab9015e243676c5cb7,
+        type: 3}
+      propertyPath: m_Name
+      value: PinkStarTrader
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 170d78678be34bab9015e243676c5cb7, type: 3}
 --- !u!1 &2001077107
 GameObject:
   m_ObjectHideFlags: 0
@@ -9602,10 +9636,8 @@ MonoBehaviour:
   playerData:
     inventory:
       inventory:
-      - Id: Gem
-        Value: 100000
-      - Id: Sword
-        Value: 30
+      - Id: Coin
+        Value: 1000
     Hp:
       _value: 10
     Perks:
@@ -9839,12 +9871,12 @@ PrefabInstance:
     - target: {fileID: 3829435380029184381, guid: d0c1f3dcdba6c4747a1c628e3c228f99,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.51
+      value: -14.73
       objectReference: {fileID: 0}
     - target: {fileID: 3829435380029184381, guid: d0c1f3dcdba6c4747a1c628e3c228f99,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.15900001
+      value: 0.11
       objectReference: {fileID: 0}
     - target: {fileID: 3829435380029184381, guid: d0c1f3dcdba6c4747a1c628e3c228f99,
         type: 3}

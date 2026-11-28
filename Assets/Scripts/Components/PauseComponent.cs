@@ -1,5 +1,6 @@
 ﻿using UI.PauseMenu;
 using UnityEngine;
+using UI.Windows.Shop;
 
 namespace Components
 {
@@ -7,6 +8,13 @@ namespace Components
     {
         public static void Pause()
         {
+            var shop = FindObjectOfType<ShopWindow>();
+            if (shop != null)
+            {
+                shop.Close();
+                return;
+            }
+
             if (FindObjectsOfType<PauseMenuWindow>().Length != 0) return;
 
             var window = Resources.Load<GameObject>("UI/PauseMenuWindow");
