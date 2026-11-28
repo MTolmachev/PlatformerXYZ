@@ -6124,12 +6124,12 @@ PrefabInstance:
     - target: {fileID: 7135816874433821687, guid: d3b4fe79a6264b52a9f002130933016d,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -25.45
+      value: -17.15
       objectReference: {fileID: 0}
     - target: {fileID: 7135816874433821687, guid: d3b4fe79a6264b52a9f002130933016d,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.38
+      value: -0.31
       objectReference: {fileID: 0}
     - target: {fileID: 7135816874433821687, guid: d3b4fe79a6264b52a9f002130933016d,
         type: 3}
@@ -7359,12 +7359,12 @@ PrefabInstance:
     - target: {fileID: 7135816874433821687, guid: 8bf37184ec684ad09b3220f2390f4b38,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -24.17
+      value: -18.16
       objectReference: {fileID: 0}
     - target: {fileID: 7135816874433821687, guid: 8bf37184ec684ad09b3220f2390f4b38,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.41
+      value: 0.31
       objectReference: {fileID: 0}
     - target: {fileID: 7135816874433821687, guid: 8bf37184ec684ad09b3220f2390f4b38,
         type: 3}
@@ -9603,7 +9603,7 @@ MonoBehaviour:
     inventory:
       inventory:
       - Id: Gem
-        Value: 100
+        Value: 100000
       - Id: Sword
         Value: 30
     Hp:
@@ -9612,6 +9612,8 @@ MonoBehaviour:
       used:
         _value: 
       unlocked: []
+    Levels:
+      progress: []
   defaultCheckPoint: level1-checkpoint1
 --- !u!4 &2112915835
 Transform:
@@ -9654,12 +9656,12 @@ PrefabInstance:
     - target: {fileID: 7135816874433821687, guid: d3b4fe79a6264b52a9f002130933016d,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -24.95
+      value: -18.03
       objectReference: {fileID: 0}
     - target: {fileID: 7135816874433821687, guid: d3b4fe79a6264b52a9f002130933016d,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.38
+      value: -0.31
       objectReference: {fileID: 0}
     - target: {fileID: 7135816874433821687, guid: d3b4fe79a6264b52a9f002130933016d,
         type: 3}
@@ -9792,7 +9794,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 34349379, guid: d0c1f3dcdba6c4747a1c628e3c228f99, type: 3}
       propertyPath: maxHealth
-      value: 1
+      value: 100000
       objectReference: {fileID: 0}
     - target: {fileID: 34349380, guid: d0c1f3dcdba6c4747a1c628e3c228f99, type: 3}
       propertyPath: meleeCooldown.value
@@ -9806,12 +9808,12 @@ PrefabInstance:
     - target: {fileID: 3829435378853107202, guid: d0c1f3dcdba6c4747a1c628e3c228f99,
         type: 3}
       propertyPath: m_Size.x
-      value: 4.123417
+      value: 1.4050326
       objectReference: {fileID: 0}
     - target: {fileID: 3829435378853107202, guid: d0c1f3dcdba6c4747a1c628e3c228f99,
         type: 3}
       propertyPath: m_Offset.x
-      value: -1.4275212
+      value: -0.068329096
       objectReference: {fileID: 0}
     - target: {fileID: 3829435378853107202, guid: d0c1f3dcdba6c4747a1c628e3c228f99,
         type: 3}
@@ -9837,7 +9839,7 @@ PrefabInstance:
     - target: {fileID: 3829435380029184381, guid: d0c1f3dcdba6c4747a1c628e3c228f99,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -18.594368
+      value: 1.51
       objectReference: {fileID: 0}
     - target: {fileID: 3829435380029184381, guid: d0c1f3dcdba6c4747a1c628e3c228f99,
         type: 3}
@@ -9980,12 +9982,12 @@ PrefabInstance:
     - target: {fileID: 6560297905941810456, guid: db0b2ed2c5bf31b469c62359ed9b36ea,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.35
+      value: 8.14
       objectReference: {fileID: 0}
     - target: {fileID: 6560297905941810456, guid: db0b2ed2c5bf31b469c62359ed9b36ea,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.12
+      value: 0.14
       objectReference: {fileID: 0}
     - target: {fileID: 6560297905941810456, guid: db0b2ed2c5bf31b469c62359ed9b36ea,
         type: 3}

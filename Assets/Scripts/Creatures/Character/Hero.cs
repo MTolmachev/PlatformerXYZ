@@ -69,11 +69,11 @@ namespace Creatures.Character
         
         private void Start()
         {
-            var maxHealth = DefsFacade.I.Player.MaxHealth;
-            
             session = FindObjectOfType<GameSession>();
             session.Data.Inventory.OnChanged += OnInventoryChanged;
+            session.StatsModel.OnUpgraded += OnHeroUpgraded;
             healthComponent = GetComponent<HealthComponent>();
+            var maxHealth = (int) session.StatsModel.GetValue(StatId.Hp);
             healthComponent.SetMaxHealth(maxHealth);
             healthComponent.SetHealth(session.Data.Hp.Value);
             
@@ -82,7 +82,20 @@ namespace Creatures.Character
 
         private void OnDestroy()
         {
+            if (session == null) return;
+
             session.Data.Inventory.OnChanged -= OnInventoryChanged;
+            session.StatsModel.OnUpgraded -= OnHeroUpgraded;
+        }
+
+        private void OnHeroUpgraded(StatId statId)
+        {
+            if (statId != StatId.Hp) return;
+
+            var health = (int) session.StatsModel.GetValue(statId);
+            session.Data.Hp.Value = health;
+            healthComponent.SetMaxHealth(health);
+            healthComponent.SetHealth(health);
         }
 
         private void OnInventoryChanged(string id, int value)
@@ -224,7 +237,13 @@ namespace Creatures.Character
             var throwableDef = DefsFacade.I.Throwable.Get(throwableId);
             
             throwSpawner.SetPrefab(throwableDef.Projectile);
-            throwSpawner.Spawn();
+            var projectile = throwSpawner.SpawnAndGet();
+            var damageComponent = projectile.GetComponent<ModifyHealthComponent>();
+            if (damageComponent != null)
+            {
+                var rangeDamage = Mathf.RoundToInt(session.StatsModel.GetValue(StatId.RangeDamage));
+                damageComponent.SetAmount(rangeDamage);
+            }
             
             session.Data.Inventory.Remove(throwableId, 1);
             
@@ -288,7 +307,7 @@ namespace Creatures.Character
             if (speedUpCooldown.IsReady)
                 additionalSpeed = 0f;
 
-            return base.CalculateSpeed() + additionalSpeed;
+            return session.StatsModel.GetValue(StatId.Speed) + additionalSpeed;
         }
 
         private bool IsSelectedItem(ItemTag tag)

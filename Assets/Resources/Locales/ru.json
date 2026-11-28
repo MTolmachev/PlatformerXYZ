@@ -16,6 +16,10 @@
     { "key": "dialog_crabby_gem_obtained_03", "value": "А у тебя — нет." },
     { "key": "dialog_crabby_gem_obtained_04", "value": "Ха-ха-ха-ха!" },
     { "key": "dialog_need_key_01", "value": "Тебе нужен ключ!" },
-    { "key": "dialog_need_key_02", "value": "Попробуй найти его." }
+    { "key": "dialog_need_key_02", "value": "Попробуй найти его." },
+    { "key": "Health", "value": "Здоровье" },
+    { "key": "Speed", "value": "Скорость" },
+    { "key": "Range Damage", "value": "Урон в дальнем бою" },
+    { "key": "level-up", "value": "Улучшить" }
   ]
 }

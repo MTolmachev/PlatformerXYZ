@@ -16,6 +16,10 @@
     { "key": "dialog_crabby_gem_obtained_03", "value": "And you do not." },
     { "key": "dialog_crabby_gem_obtained_04", "value": "Ha ha ha ha!" },
     { "key": "dialog_need_key_01", "value": "You need a key!" },
-    { "key": "dialog_need_key_02", "value": "Try to find it." }
+    { "key": "dialog_need_key_02", "value": "Try to find it." },
+    { "key": "Health", "value": "Health" },
+    { "key": "Speed", "value": "Speed" },
+    { "key": "Range Damage", "value": "Range Damage" },
+    { "key": "level-up", "value": "Upgrade" }
   ]
 }

@@ -4,6 +4,7 @@ using Model.Definitions;
 using UI.Widgets;
 using UnityEngine;
 using UnityEngine.UI;
+using Utils;
 
 namespace UI.Hud
 {
@@ -40,7 +41,7 @@ namespace UI.Hud
 
         private void OnHealthChanged(int newValue, int oldValue)
         {
-            var maxHealth = DefsFacade.I.Player.MaxHealth;
+            var maxHealth = session.StatsModel.GetValue(StatId.Hp);
             var value = (float) newValue / maxHealth;
             healthBar.SetProgress(value);
         }
@@ -48,6 +49,11 @@ namespace UI.Hud
         public void OnSettings()
         {
             Components.PauseComponent.Pause();
+        }
+
+        public void OnHeroLevels()
+        {
+            WindowUtils.CreateWindow("UI/PlayerStatsWindow");
         }
 
         private void UpdateHealthBar()
