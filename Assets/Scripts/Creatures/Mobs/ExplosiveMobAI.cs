@@ -3,6 +3,7 @@ using Components.ColliderBased;
 using Components.GOBased;
 using Components.Health;
 using Creatures.Mobs.Patrolling;
+using Creatures.Character;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -36,6 +37,8 @@ namespace Creatures.Mobs
         private State state;
         private Coroutine currentState;
         private GameObject target;
+        private Hero targetHero;
+        private bool waitingForVisibility;
         private float explosionTime;
         private float currentSpeedMultiplier = 1f;
 
@@ -88,8 +91,36 @@ namespace Creatures.Mobs
 
             var targetCreature = hero.GetComponentInParent<Creature>();
             target = targetCreature != null ? targetCreature.gameObject : hero;
+            targetHero = hero.GetComponentInParent<Hero>();
+            if (targetHero != null && targetHero.IsInvisible)
+            {
+                waitingForVisibility = true;
+                StartState(State.Patrol, patrol.DoPatrol());
+                return;
+            }
+            waitingForVisibility = false;
 
             StartState(State.Alert, Alert());
+        }
+
+        private void Update()
+        {
+            if (targetHero == null || state == State.Fuse || state == State.Exploded) return;
+
+            if (targetHero.IsInvisible)
+            {
+                if (!waitingForVisibility)
+                {
+                    waitingForVisibility = true;
+                    StartState(State.Patrol, patrol.DoPatrol());
+                }
+            }
+            else if (waitingForVisibility)
+            {
+                waitingForVisibility = false;
+                if (vision.IsTouchingLayer)
+                    OnHeroInVision(target);
+            }
         }
 
         private IEnumerator Alert()
@@ -101,6 +132,13 @@ namespace Creatures.Mobs
 
             if (state != State.Alert)
                 yield break;
+
+            if (targetHero != null && targetHero.IsInvisible)
+            {
+                waitingForVisibility = true;
+                StartState(State.Patrol, patrol.DoPatrol());
+                yield break;
+            }
 
             if (target == null)
             {
@@ -134,6 +172,13 @@ namespace Creatures.Mobs
 
             while (state == State.Chase && target != null)
             {
+                if (targetHero != null && targetHero.IsInvisible)
+                {
+                    waitingForVisibility = true;
+                    StartState(State.Patrol, patrol.DoPatrol());
+                    yield break;
+                }
+
                 if (explosionProximity.IsTouchingLayer)
                 {
                     BeginExplosion(proximityFuseDelay);

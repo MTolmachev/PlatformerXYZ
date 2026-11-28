@@ -70,5 +70,11 @@ namespace Creatures.Character
             hero.NextItem();
          }
       }
+
+      public void OnUsePerk(InputAction.CallbackContext context)
+      {
+         if (context.performed && Time.timeScale > 0f)
+            hero.UsePerk();
+      }
    }
 }

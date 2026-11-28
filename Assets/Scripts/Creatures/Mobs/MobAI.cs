@@ -2,6 +2,7 @@
 using Components.ColliderBased;
 using Components.GOBased;
 using Creatures.Mobs.Patrolling;
+using Creatures.Character;
 using UnityEngine;
 
 namespace Creatures.Mobs
@@ -18,6 +19,8 @@ namespace Creatures.Mobs
 
         private Coroutine current;
         private GameObject target;
+        private Hero targetHero;
+        private bool waitingForVisibility;
 
         private SpawnListComponent particles;
         private Creature creature;
@@ -51,8 +54,37 @@ namespace Creatures.Mobs
             if (isDead) return;
             
             target = go;
+            targetHero = go.GetComponentInParent<Hero>();
+            if (targetHero != null && targetHero.IsInvisible)
+            {
+                waitingForVisibility = true;
+                StartState(patrol.DoPatrol());
+                return;
+            }
+            waitingForVisibility = false;
             
             StartState(AgroToHero());
+        }
+
+        private void Update()
+        {
+            if (isDead || targetHero == null) return;
+
+            if (targetHero.IsInvisible)
+            {
+                if (!waitingForVisibility)
+                {
+                    waitingForVisibility = true;
+                    StartState(patrol.DoPatrol());
+                }
+            }
+            else if (waitingForVisibility)
+            {
+                waitingForVisibility = false;
+                // Enter does not fire again if the hero stayed inside the vision trigger.
+                if (vision.IsTouchingLayer)
+                    OnHeroInVision(target);
+            }
         }
 
         private IEnumerator AgroToHero()
@@ -72,7 +104,7 @@ namespace Creatures.Mobs
 
         private IEnumerator GoToHero()
         {
-            while (vision.IsTouchingLayer)
+            while (vision.IsTouchingLayer && (targetHero == null || !targetHero.IsInvisible))
             {
                 if (canAttack.IsTouchingLayer)
                 {
@@ -94,7 +126,7 @@ namespace Creatures.Mobs
 
         private IEnumerator Attack()
         {
-            while (canAttack.IsTouchingLayer)
+            while (canAttack.IsTouchingLayer && (targetHero == null || !targetHero.IsInvisible))
             {
                 creature.Attack();
                 yield return new WaitForSeconds(attackCooldown);
