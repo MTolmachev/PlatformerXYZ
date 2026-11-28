@@ -4,6 +4,7 @@ using Components;
 using Components.ColliderBased;
 using Components.GOBased;
 using Components.Health;
+using Effects.CameraRelated;
 using Model;
 using Model.Data;
 using Model.Definitions;
@@ -57,6 +58,7 @@ namespace Creatures.Character
         
         private GameSession session;
         private HealthComponent healthComponent;
+        private CameraShakeEffect cameraShake;
 
         private const string SwordId = "Sword";
         
@@ -80,6 +82,7 @@ namespace Creatures.Character
         
         private void Start()
         {
+            cameraShake = FindObjectOfType<CameraShakeEffect>();
             spriteRenderer = GetComponent<SpriteRenderer>();
             session = FindObjectOfType<GameSession>();
             session.Data.Inventory.OnChanged += OnInventoryChanged;
@@ -199,7 +202,7 @@ namespace Creatures.Character
         public override void TakeDamage()
         {
             base.TakeDamage();
-            
+            cameraShake.Shake();
             if(CoinsCount > 0)
                 SpawnCoins();
         }
