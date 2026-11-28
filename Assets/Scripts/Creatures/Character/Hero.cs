@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using Components;
 using Components.ColliderBased;
 using Components.GOBased;
@@ -6,6 +7,8 @@ using Components.Health;
 using Model;
 using Model.Data;
 using Model.Definitions;
+using Model.Definitions.Repositories;
+using Model.Definitions.Repositories.Items;
 using TMPro;
 using UnityEditor.Animations;
 using UnityEngine;
@@ -26,12 +29,20 @@ namespace Creatures.Character
         
         [Header("Swords")]
         [SerializeField] private Cooldown throwCooldown;
-        
-        
+
+        [Header("Triple Throw")]
+        [SerializeField] private Cooldown tripleThrowHoldCooldown;
+        [SerializeField] private int tripleThrowCount;
+        [SerializeField] private float tripleThrowDelay;
+
         [SerializeField] private SpawnComponent throwSpawner;
         
         private bool canDoubleJump;
         private bool isLastSwordThrowing;
+        private bool isTripleThrow;
+
+        private readonly Cooldown speedUpCooldown = new Cooldown();
+        private float additionalSpeed;
         
         private GameSession session;
         private HealthComponent healthComponent;
@@ -48,6 +59,9 @@ namespace Creatures.Character
                 if (!session.QuickInventory.TryGetSelectedItem(out var selectedItem))
                     return false;
 
+                if (selectedItem.Id == SwordId)
+                    return SwordCount > 1;
+
                 var def = DefsFacade.I.Items.Get(selectedItem.Id);
                 return def.HasTag(ItemTag.Throwable);
             }
@@ -55,11 +69,11 @@ namespace Creatures.Character
         
         private void Start()
         {
-            var maxHealth = DefsFacade.I.Player.MaxHealth;
-            
             session = FindObjectOfType<GameSession>();
             session.Data.Inventory.OnChanged += OnInventoryChanged;
+            session.StatsModel.OnUpgraded += OnHeroUpgraded;
             healthComponent = GetComponent<HealthComponent>();
+            var maxHealth = (int) session.StatsModel.GetValue(StatId.Hp);
             healthComponent.SetMaxHealth(maxHealth);
             healthComponent.SetHealth(session.Data.Hp.Value);
             
@@ -68,7 +82,20 @@ namespace Creatures.Character
 
         private void OnDestroy()
         {
+            if (session == null) return;
+
             session.Data.Inventory.OnChanged -= OnInventoryChanged;
+            session.StatsModel.OnUpgraded -= OnHeroUpgraded;
+        }
+
+        private void OnHeroUpgraded(StatId statId)
+        {
+            if (statId != StatId.Hp) return;
+
+            var health = (int) session.StatsModel.GetValue(statId);
+            session.Data.Hp.Value = health;
+            healthComponent.SetMaxHealth(health);
+            healthComponent.SetHealth(health);
         }
 
         private void OnInventoryChanged(string id, int value)
@@ -105,7 +132,7 @@ namespace Creatures.Character
                 MakeJump();
                 canDoubleJump = true;
             }
-            else if (canDoubleJump)
+            else if (canDoubleJump && session.PerksModel.TryUse("double-jump"))
             {
                 MakeJump();
                 canDoubleJump = false;
@@ -177,40 +204,115 @@ namespace Creatures.Character
         {
             if (!session.QuickInventory.TryGetSelectedItem(out var selectedItem)) return;
 
-            Sounds.Play("Range");
             var throwableId = selectedItem.Id;
-            var throwableDef = DefsFacade.I.ThrowableItems.Get(throwableId);
+            if (isTripleThrow && session.PerksModel.TryUse("super-throw"))
+            {
+                var throwableCount = session.Data.Inventory.Count(throwableId);
+                var availableToThrow = throwableId == SwordId ? throwableCount - 1 : throwableCount;
+                var throwsCount = Mathf.Min(tripleThrowCount, availableToThrow);
+
+                StartCoroutine(DoTripleThrow(throwableId, throwsCount));
+            }
+            else
+            {
+                ThrowAndRemoveFromInventory(throwableId);
+            }
+
+            isTripleThrow = false;
+        }
+
+        
+        private IEnumerator DoTripleThrow(string throwableId, int throwsCount)
+        {
+            for (var i = 0; i < throwsCount; i++)
+            {
+                ThrowAndRemoveFromInventory(throwableId);
+                yield return new WaitForSeconds(tripleThrowDelay);
+            }
+        }
+
+        private void ThrowAndRemoveFromInventory(string throwableId)
+        {
+            Sounds.Play("Range");
+            var throwableDef = DefsFacade.I.Throwable.Get(throwableId);
             
             throwSpawner.SetPrefab(throwableDef.Projectile);
-            throwSpawner.Spawn();
+            var projectile = throwSpawner.SpawnAndGet();
+            var damageComponent = projectile.GetComponent<ModifyHealthComponent>();
+            if (damageComponent != null)
+            {
+                var rangeDamage = Mathf.RoundToInt(session.StatsModel.GetValue(StatId.RangeDamage));
+                damageComponent.SetAmount(rangeDamage);
+            }
             
             session.Data.Inventory.Remove(throwableId, 1);
             
             isLastSwordThrowing = false;
             UpdateHeroWeapon();
         }
-        
+
+        public void StartThrowing()
+        {
+            tripleThrowHoldCooldown.Reset();
+        }
 
         public void Throw()
         {
             if (!throwCooldown.IsReady || !CanThrow) return;
+
+            isTripleThrow = tripleThrowHoldCooldown.IsReady;
             Animator.SetTrigger(ThrowKey);
                 
             throwCooldown.Reset();
+        }
+
+        public void UseInventory()
+        {
+            if (IsSelectedItem(ItemTag.Throwable))
+                Throw();
+            else if (IsSelectedItem(ItemTag.Potion))
+                UsePotion();
         }
 
         public void UsePotion()
         {
             if (!session.QuickInventory.TryGetSelectedItem(out var selectedItem)) return;
 
-            var itemDef = DefsFacade.I.Items.Get(selectedItem.Id);
-            if (!itemDef.HasTag(ItemTag.Healing)) return;
+            var potion = DefsFacade.I.Potions.Get(selectedItem.Id);
+            if (potion.IsVoid) return;
 
-            var healthItemDef = DefsFacade.I.HealthItems.Get(selectedItem.Id);
-            if (healthItemDef.IsVoid) return;
+            switch (potion.Effect)
+            {
+                case Effect.AddHp:
+                    if (!healthComponent.TryHeal((int) potion.Value))
+                        return;
+                    break;
+                case Effect.SpeedUp:
+                    if (potion.Value <= 0f || potion.Time <= 0f)
+                        return;
 
-            if (healthComponent.TryHeal(healthItemDef.HealAmount))
-                session.Data.Inventory.Remove(selectedItem.Id, 1);
+                    speedUpCooldown.Value = speedUpCooldown.TimeLasts + potion.Time;
+                    additionalSpeed = Mathf.Max(potion.Value, additionalSpeed);
+                    speedUpCooldown.Reset();
+                    break;
+                default:
+                    return;
+            }
+
+            session.Data.Inventory.Remove(potion.Id, 1);
+        }
+
+        protected override float CalculateSpeed()
+        {
+            if (speedUpCooldown.IsReady)
+                additionalSpeed = 0f;
+
+            return session.StatsModel.GetValue(StatId.Speed) + additionalSpeed;
+        }
+
+        private bool IsSelectedItem(ItemTag tag)
+        {
+            return session != null && session.QuickInventory.SelectedDef.HasTag(tag);
         }
 
         public void MakePause()

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4233a4cf2ae94e3187ba7ed255d3f81c, type: 3}
+  m_Name: Potions
+  m_EditorClassIdentifier: 
+  _collection:
+  - _id: HealthPotionSmall
+    _effect: 0
+    _value: 3
+    _time: 0
+  - _id: HealthPotion
+    _effect: 0
+    _value: 5
+    _time: 0
+  - _id: HealthPotionLarge
+    _effect: 0
+    _value: 10
+    _time: 0
+  - _id: SpeedUpPotion
+    _effect: 1
+    _value: 10
+    _time: 5

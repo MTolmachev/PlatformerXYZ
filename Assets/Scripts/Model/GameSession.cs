@@ -2,6 +2,8 @@
 using System.Linq;
 using Components.LevelManagement;
 using Model.Data;
+using Model.Definitions;
+using Model.Models;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Utils.Disposables;
@@ -17,6 +19,8 @@ namespace Model
         private PlayerData _savedData;
         private readonly CompositeDisposable trash =  new CompositeDisposable();
         public QuickInventoryModel QuickInventory { get; private set; }
+        public PerksModel PerksModel { get; private set; }
+        public StatsModel StatsModel { get; private set; }
         private bool _isReloading;
         
         private readonly List<string>  checkPoints = new List<string>();
@@ -34,6 +38,7 @@ namespace Model
         
             Save();
             InitModels();
+            Data.Hp.Value = (int) StatsModel.GetValue(StatId.Hp);
             DontDestroyOnLoad(this);
             SceneManager.sceneLoaded += OnSceneLoaded;
             StartSession(defaultCheckPoint);
@@ -63,7 +68,15 @@ namespace Model
         {
             QuickInventory = new QuickInventoryModel(Data);
             trash.Retain(QuickInventory);
+
+            PerksModel = new PerksModel(Data);
+            trash.Retain(PerksModel);
+
+            StatsModel = new StatsModel(Data);
+            trash.Retain(StatsModel);
         }
+
+        
 
         private void LoadHud()
         {

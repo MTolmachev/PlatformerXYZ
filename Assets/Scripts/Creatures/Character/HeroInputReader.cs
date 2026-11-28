@@ -38,10 +38,11 @@ namespace Creatures.Character
       
       public void OnThrow(InputAction.CallbackContext context)
       {
-         if (context.performed)
-         {
-            hero.Throw();
-         }
+         if (context.started)
+            hero.StartThrowing();
+
+         if (context.canceled)
+            hero.UseInventory();
       }
 
       public void OnUsePotion(InputAction.CallbackContext context)
