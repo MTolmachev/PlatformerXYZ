@@ -3148,7 +3148,14 @@ MonoBehaviour:
     inventory:
       inventory: []
     Hp:
-      value: 0
+      _value: 0
+    Perks:
+      used:
+        _value: 
+      unlocked: []
+    Levels:
+      progress: []
+  defaultCheckPoint: 
 --- !u!4 &737168070
 Transform:
   m_ObjectHideFlags: 0
