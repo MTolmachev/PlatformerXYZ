@@ -475,6 +475,8 @@ MonoBehaviour:
   tripleThrowCount: 3
   tripleThrowDelay: 0.2
   throwSpawner: {fileID: 4783502177474415700}
+  invisibilityDuration: 5
+  invisibilityAlpha: 0.5
 --- !u!114 &7509153539458339685
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -792,6 +794,21 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 1060fadd-1a92-44e0-8110-751c9de654bc
     m_ActionName: Hero/NextItem[/Keyboard/q]
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7509153539458339613}
+        m_MethodName: OnUsePerk
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: e85e80fd-e3c7-4f97-82fd-8d4272211cda
+    m_ActionName: Hero/UsePerk[/Keyboard/v]
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Hero

@@ -81,6 +81,14 @@ public class @HeroInputActions : IInputActionCollection, IDisposable
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """"
+                },
+                {
+                    ""name"": ""UsePerk"",
+                    ""type"": ""Button"",
+                    ""id"": ""e85e80fd-e3c7-4f97-82fd-8d4272211cda"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """"
                 }
             ],
             ""bindings"": [
@@ -270,6 +278,17 @@ public class @HeroInputActions : IInputActionCollection, IDisposable
                     ""action"": ""NextItem"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d20dc7bf-4f2c-489e-b1be-28a4fc695e2b"",
+                    ""path"": ""<Keyboard>/v"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""UsePerk"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -286,6 +305,7 @@ public class @HeroInputActions : IInputActionCollection, IDisposable
         m_Hero_UsePotion = m_Hero.FindAction("UsePotion", throwIfNotFound: true);
         m_Hero_Pause = m_Hero.FindAction("Pause", throwIfNotFound: true);
         m_Hero_NextItem = m_Hero.FindAction("NextItem", throwIfNotFound: true);
+        m_Hero_UsePerk = m_Hero.FindAction("UsePerk", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -343,6 +363,7 @@ public class @HeroInputActions : IInputActionCollection, IDisposable
     private readonly InputAction m_Hero_UsePotion;
     private readonly InputAction m_Hero_Pause;
     private readonly InputAction m_Hero_NextItem;
+    private readonly InputAction m_Hero_UsePerk;
     public struct HeroActions
     {
         private @HeroInputActions m_Wrapper;
@@ -355,6 +376,7 @@ public class @HeroInputActions : IInputActionCollection, IDisposable
         public InputAction @UsePotion => m_Wrapper.m_Hero_UsePotion;
         public InputAction @Pause => m_Wrapper.m_Hero_Pause;
         public InputAction @NextItem => m_Wrapper.m_Hero_NextItem;
+        public InputAction @UsePerk => m_Wrapper.m_Hero_UsePerk;
         public InputActionMap Get() { return m_Wrapper.m_Hero; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -388,6 +410,9 @@ public class @HeroInputActions : IInputActionCollection, IDisposable
                 @NextItem.started -= m_Wrapper.m_HeroActionsCallbackInterface.OnNextItem;
                 @NextItem.performed -= m_Wrapper.m_HeroActionsCallbackInterface.OnNextItem;
                 @NextItem.canceled -= m_Wrapper.m_HeroActionsCallbackInterface.OnNextItem;
+                @UsePerk.started -= m_Wrapper.m_HeroActionsCallbackInterface.OnUsePerk;
+                @UsePerk.performed -= m_Wrapper.m_HeroActionsCallbackInterface.OnUsePerk;
+                @UsePerk.canceled -= m_Wrapper.m_HeroActionsCallbackInterface.OnUsePerk;
             }
             m_Wrapper.m_HeroActionsCallbackInterface = instance;
             if (instance != null)
@@ -416,6 +441,9 @@ public class @HeroInputActions : IInputActionCollection, IDisposable
                 @NextItem.started += instance.OnNextItem;
                 @NextItem.performed += instance.OnNextItem;
                 @NextItem.canceled += instance.OnNextItem;
+                @UsePerk.started += instance.OnUsePerk;
+                @UsePerk.performed += instance.OnUsePerk;
+                @UsePerk.canceled += instance.OnUsePerk;
             }
         }
     }
@@ -430,5 +458,6 @@ public class @HeroInputActions : IInputActionCollection, IDisposable
         void OnUsePotion(InputAction.CallbackContext context);
         void OnPause(InputAction.CallbackContext context);
         void OnNextItem(InputAction.CallbackContext context);
+        void OnUsePerk(InputAction.CallbackContext context);
     }
 }

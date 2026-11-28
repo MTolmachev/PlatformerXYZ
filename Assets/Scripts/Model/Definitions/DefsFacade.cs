@@ -13,12 +13,14 @@ namespace Model.Definitions
         [SerializeField] private ThrowableRepository _throwableItems;
         [SerializeField] private PotionRepository _potions;
         [SerializeField] private PerkRepository _perks;
+        [SerializeField] private ShopRepository _shop;
         [SerializeField] private PlayerDef _player;
 
         public ItemsRepository Items => _items;
         public ThrowableRepository Throwable => _throwableItems;
         public PotionRepository Potions => _potions;
         public PerkRepository Perks => _perks;
+        public ShopRepository Shop => _shop;
         public PlayerDef Player => _player;
         
         private static DefsFacade _instance;

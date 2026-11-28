@@ -4810,7 +4810,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 990520504516400186}
+      - m_Target: {fileID: 8505195047623236130}
         m_MethodName: OnSelect
         m_Mode: 1
         m_Arguments:

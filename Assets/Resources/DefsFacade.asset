@@ -16,4 +16,5 @@ MonoBehaviour:
   _throwableItems: {fileID: 11400000, guid: 5b3341fdf2992b44f93675b4416bb956, type: 2}
   _potions: {fileID: 11400000, guid: ca580fb30acc4e11958cb44952cab54f, type: 2}
   _perks: {fileID: 11400000, guid: 0e254bd1b4f923d42ad1d4b2942d49f4, type: 2}
+  _shop: {fileID: 11400000, guid: c53c94c43c9e4478b96f3ec58adb689b, type: 2}
   _player: {fileID: 11400000, guid: 8ba4c697986a7bb458514bb84ca6df4e, type: 2}

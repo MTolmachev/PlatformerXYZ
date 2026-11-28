@@ -36,6 +36,17 @@ namespace Creatures.Character
         [SerializeField] private float tripleThrowDelay;
 
         [SerializeField] private SpawnComponent throwSpawner;
+
+        [Header("Invisibility")]
+        [SerializeField, Min(0f)] private float invisibilityDuration = 5f;
+        [SerializeField, Range(0f, 1f)] private float invisibilityAlpha = 0.5f;
+
+        private SpriteRenderer spriteRenderer;
+        private float visibleAlpha;
+        private float invisibilityEndsAt;
+        private bool invisibilityActive;
+
+        public bool IsInvisible => invisibilityActive && Time.time < invisibilityEndsAt;
         
         private bool canDoubleJump;
         private bool isLastSwordThrowing;
@@ -69,6 +80,7 @@ namespace Creatures.Character
         
         private void Start()
         {
+            spriteRenderer = GetComponent<SpriteRenderer>();
             session = FindObjectOfType<GameSession>();
             session.Data.Inventory.OnChanged += OnInventoryChanged;
             session.StatsModel.OnUpgraded += OnHeroUpgraded;
@@ -78,6 +90,44 @@ namespace Creatures.Character
             healthComponent.SetHealth(session.Data.Hp.Value);
             
             UpdateHeroWeapon();
+        }
+
+        public void UsePerk()
+        {
+            if (session == null || IsInvisible || invisibilityDuration <= 0f ||
+                !session.PerksModel.TryUse("invisibility")) return;
+
+            EndInvisibility();
+            visibleAlpha = spriteRenderer.color.a;
+            invisibilityEndsAt = Time.time + invisibilityDuration;
+            invisibilityActive = true;
+            SetSpriteAlpha(invisibilityAlpha);
+        }
+
+        private void Update()
+        {
+            if (invisibilityActive && !IsInvisible)
+                EndInvisibility();
+        }
+
+        private void OnDisable()
+        {
+            EndInvisibility();
+        }
+
+        private void EndInvisibility()
+        {
+            if (!invisibilityActive) return;
+
+            invisibilityActive = false;
+            SetSpriteAlpha(visibleAlpha);
+        }
+
+        private void SetSpriteAlpha(float alpha)
+        {
+            var color = spriteRenderer.color;
+            color.a = alpha;
+            spriteRenderer.color = color;
         }
 
         private void OnDestroy()

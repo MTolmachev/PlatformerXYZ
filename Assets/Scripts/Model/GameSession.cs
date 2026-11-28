@@ -21,6 +21,7 @@ namespace Model
         public QuickInventoryModel QuickInventory { get; private set; }
         public PerksModel PerksModel { get; private set; }
         public StatsModel StatsModel { get; private set; }
+        public ShopModel ShopModel { get; private set; }
         private bool _isReloading;
         
         private readonly List<string>  checkPoints = new List<string>();
@@ -74,6 +75,9 @@ namespace Model
 
             StatsModel = new StatsModel(Data);
             trash.Retain(StatsModel);
+
+            ShopModel = new ShopModel(Data);
+            trash.Retain(ShopModel);
         }
 
         

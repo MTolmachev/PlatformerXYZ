@@ -1,6 +1,7 @@
 ﻿using System;
 using Components.ColliderBased;
 using Components.GOBased;
+using Creatures.Character;
 using UnityEngine;
 using Utils;
 
@@ -20,6 +21,7 @@ namespace Creatures.Mobs
         [SerializeField] private Cooldown rangeCooldown;
 
         private Animator animator;
+        private Hero hero;
 
         private static readonly int Melee = Animator.StringToHash("melee");
         private static readonly int Range = Animator.StringToHash("range");
@@ -29,8 +31,14 @@ namespace Creatures.Mobs
             animator = GetComponent<Animator>();
         }
 
+        private void Start()
+        {
+            hero = FindObjectOfType<Hero>();
+        }
+
         private void Update()
         {
+            if (hero != null && hero.IsInvisible) return;
             if (!vision.IsTouchingLayer) return;
             if (meleeCanAttack.IsTouchingLayer)
             {
