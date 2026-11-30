@@ -202,7 +202,7 @@ namespace Creatures.Character
         public override void TakeDamage()
         {
             base.TakeDamage();
-            cameraShake.Shake();
+            cameraShake?.Shake();
             if(CoinsCount > 0)
                 SpawnCoins();
         }

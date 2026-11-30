@@ -9,6 +9,7 @@ TagManager:
   - Interactable
   - Trash
   - SfxAudioSource
+  - MainUICanvas
   layers:
   - Default
   - TransparentFX
@@ -63,4 +64,7 @@ TagManager:
     locked: 0
   - name: TileMap
     uniqueID: 1699206111
+    locked: 0
+  - name: Overlay
+    uniqueID: 64726529
     locked: 0

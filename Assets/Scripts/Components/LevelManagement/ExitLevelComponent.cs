@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using UI.LevelsLoader;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace Components.LevelManagement
@@ -10,7 +11,8 @@ namespace Components.LevelManagement
         public void ExitLevel()
         {
             Time.timeScale = 1f;
-            SceneManager.LoadScene(sceneName);
+            var loader = FindObjectOfType<LevelLoader>();
+            loader.LoadLevel(sceneName);
         }
     }
 }

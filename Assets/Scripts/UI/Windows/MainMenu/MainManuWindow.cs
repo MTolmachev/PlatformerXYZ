@@ -1,4 +1,5 @@
 ﻿using System;
+using UI.LevelsLoader;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -26,7 +27,8 @@ namespace UI.Windows.MainMenu
         {
             closeAction = () =>
             {
-                SceneManager.LoadScene("Test");
+                var loader = FindObjectOfType<LevelLoader>();
+                loader.LoadLevel("Test");
             };
             Close();
         }
