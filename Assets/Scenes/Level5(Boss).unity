@@ -634,6 +634,7 @@ MonoBehaviour:
   onChange:
     m_PersistentCalls:
       m_Calls: []
+  healthText: {fileID: 0}
   canTakeDamage: 1
   immunityDuration: 0
 --- !u!1 &79033854 stripped
@@ -3251,7 +3252,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -19.9}
+  m_AnchoredPosition: {x: 0, y: -19.900024}
   m_SizeDelta: {x: 64, y: 32}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &548776921
@@ -3452,9 +3453,11 @@ MonoBehaviour:
       - Id: Sword
         Value: 20
       - Id: Coin
-        Value: 100
+        Value: 10000
+      - Id: Gem
+        Value: 10000
     Hp:
-      _value: 10
+      _value: 20
     Perks:
       used:
         _value: 
@@ -3736,6 +3739,7 @@ MonoBehaviour:
   onChange:
     m_PersistentCalls:
       m_Calls: []
+  healthText: {fileID: 0}
   canTakeDamage: 1
   immunityDuration: 0
 --- !u!114 &644507150
@@ -13178,13 +13182,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   id: boss-checkpoint1
-  heroSpawner: {fileID: 8169535425069100532}
   setChecked:
     m_PersistentCalls:
       m_Calls: []
   setUnchecked:
     m_PersistentCalls:
       m_Calls: []
+  heroSpawner: {fileID: 8169535425069100532}
 --- !u!114 &8169535425069100532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13199,3 +13203,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 1373043627}
   prefab: {fileID: 7509153539458339612, guid: 5c2ab90aa868760499437b82ae912a40, type: 3}
+  inParent: 0
