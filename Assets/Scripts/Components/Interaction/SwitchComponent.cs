@@ -6,12 +6,19 @@ namespace Components.Interaction
     {
         [SerializeField] private Animator animator;
         [SerializeField] private bool state;
-        private static readonly int IsOpened = Animator.StringToHash("isOpened");
+        [SerializeField] private string animationKey = "isOpened";
+        [SerializeField] private bool updateOnStart;
+
+        private void Start()
+        {
+            if (updateOnStart)
+                animator.SetBool(animationKey, state);
+        }
 
         public void Switch()
         {
             state = !state;
-            animator.SetBool(IsOpened, state);
+            animator.SetBool(animationKey, state);
         }
 
         [ContextMenu("Switch")]

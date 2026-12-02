@@ -4,14 +4,14 @@ namespace Components.ColliderBased
 {
     public class LayerCheck : MonoBehaviour
     {
-        [SerializeField] private LayerMask layer;
-        [SerializeField] private bool isTouchingLayer;
+        [SerializeField] protected LayerMask layer;
+        [SerializeField] protected bool isTouchingLayer;
     
         private new Collider2D collider;
 
         public bool IsTouchingLayer => isTouchingLayer;
 
-        private void Awake()
+        protected virtual void Awake()
         {
             collider = GetComponent<Collider2D>();
         }

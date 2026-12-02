@@ -35,6 +35,10 @@
     { "key": "shop_inventory_full", "value": "Inventory is full" },
     { "key": "shop_not_enough_money", "value": "Not enough coins" },
     { "key": "shop_unavailable", "value": "Item unavailable" },
-    {"key":"perk_invisibility_info","value":"Invisibility: press V to become translucent and undetectable by enemies for 5 seconds."}
+    {"key":"perk_invisibility_info","value":"Invisibility: press V to become translucent and undetectable by enemies for 5 seconds."},
+    {"key":"boss1-dialog-0-0","value":"I will kill you!"},
+    {"key":"boss1-dialog-0-2","value":"NO! I will kill you!"},
+    {"key":"boss1-dialog-1-0","value":"Nooooooo!"},
+    {"key":"boss1-dialog-1-1","value":"I told you!"}
   ]
 }

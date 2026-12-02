@@ -20,6 +20,8 @@ namespace Components.Health
         
         
         public int CurrentHealth { get; private set; }
+        public HealthChangeEvent OnChange => onChange;
+        public UnityEvent OnDie => onDie;
 
         private void Awake()
         {

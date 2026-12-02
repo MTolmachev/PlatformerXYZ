@@ -3,6 +3,7 @@ using Model.Data;
 using Model.Definitions;
 using UI.Hud.Dialogs;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace Components.Dialogs
 {
@@ -11,6 +12,7 @@ namespace Components.Dialogs
         [SerializeField] private Mode mode;
         [SerializeField] private DialogData bound;
         [SerializeField] private DialogDef external;
+        [SerializeField] private UnityEvent onComplete;
 
         private DialogBoxController dialogBox;
         public void Show()
@@ -18,7 +20,7 @@ namespace Components.Dialogs
             if(dialogBox == null)
                 dialogBox = FindObjectOfType<DialogBoxController>();
             
-            dialogBox.ShowDialog(Data);
+            dialogBox.ShowDialog(Data, onComplete);
         }
 
         public void Show(DialogDef def)

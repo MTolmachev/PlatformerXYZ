@@ -20,17 +20,7 @@ namespace Components.Health
             switch (type)
             {
                 case ChangeHealthType.Damage:
-                    var healthBeforeDamage = healthComponent.CurrentHealth;
                     healthComponent.TakeDamage(amount);
-
-                    if (target.CompareTag("Enemy"))
-                    {
-                        var damageDealt = healthBeforeDamage - healthComponent.CurrentHealth;
-                        Debug.Log(
-                            $"[Damage] {healthComponent.gameObject.name}: dealt {damageDealt} HP, " +
-                            $"remaining {healthComponent.CurrentHealth} HP.",
-                            healthComponent.gameObject);
-                    }
                     break;
                 case ChangeHealthType.Heal:
                     healthComponent.TryHeal(amount);

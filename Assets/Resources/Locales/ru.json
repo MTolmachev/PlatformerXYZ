@@ -35,6 +35,10 @@
     { "key": "shop_inventory_full", "value": "Инвентарь заполнен" },
     { "key": "shop_not_enough_money", "value": "Недостаточно монет" },
     { "key": "shop_unavailable", "value": "Товар недоступен" },
-    {"key":"perk_invisibility_info","value":"Невидимость: нажми V, чтобы на 5 секунд стать полупрозрачным и незаметным для мобов."}
+    {"key":"perk_invisibility_info","value":"Невидимость: нажми V, чтобы на 5 секунд стать полупрозрачным и незаметным для мобов."},
+    {"key":"boss1-dialog-0-0","value":"Я тебя уничтожу!"},
+    {"key":"boss1-dialog-0-2","value":"Нет! Это я тебя уничтожу!"},
+    {"key":"boss1-dialog-1-0","value":"Нееееет!"},
+    {"key":"boss1-dialog-1-1","value":"Я же говорил!"}
   ]
 }
