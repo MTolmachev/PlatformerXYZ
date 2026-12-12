@@ -55,7 +55,7 @@ MonoBehaviour:
     id: 2
     icon: {fileID: 21300000, guid: 53d1c2547ceb84d91b6a48bc174aca9f, type: 3}
     levels:
-    - value: 1
+    - value: 18
       price:
         itemId: Gem
         count: 0

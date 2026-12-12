@@ -12,7 +12,9 @@ namespace Components.ColliderBased
 
         private ContactFilter2D groundFilter;
 
-        public bool IsTouchingLayer => isTouchingLayer;
+        public bool IsTouchingLayer => checkGround
+            ? collider.attachedRigidbody.IsTouching(groundFilter)
+            : isTouchingLayer;
 
         protected virtual void Awake()
         {
@@ -26,9 +28,8 @@ namespace Components.ColliderBased
 
         private void CheckContact()
         {
-            isTouchingLayer = checkGround
-                ? collider.attachedRigidbody.IsTouching(groundFilter)
-                : collider.IsTouchingLayers(layer);
+            if (!checkGround)
+                isTouchingLayer = collider.IsTouchingLayers(layer);
         }
 
         private void OnTriggerStay2D(Collider2D other)

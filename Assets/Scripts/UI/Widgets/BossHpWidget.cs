@@ -36,7 +36,11 @@ namespace UI.Widgets
         [ContextMenu("Hide")]
         private void HideUI()
         {
-            this.LerpAnimated(1, 0, 1, SetAlpha);
+            StopAllCoroutines();
+            if (Time.timeScale == 0f)
+                SetAlpha(0f);
+            else
+                this.LerpAnimated(_canvas.alpha, 0, 1, SetAlpha);
         }
 
         private void OnHpChanged(int hp)

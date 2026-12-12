@@ -50,6 +50,8 @@ namespace Creatures.Mobs
         private Animator animator;
         private Rigidbody2D rb;
         private Collider2D[] colliders;
+        private Collider2D boss;
+        private Collider2D body;
 
         private enum State
         {
@@ -81,12 +83,22 @@ namespace Creatures.Mobs
                 return;
             }
 
-            StartPatrol();
+            if (boss != null)
+                StartState(State.Chase, Chase());
+            else
+                StartPatrol();
+        }
+
+        public void ChaseOnArena(Hero hero, Collider2D bossCollider)
+        {
+            boss = bossCollider;
+            body = GetComponent<Collider2D>();
+            target = hero.gameObject;
         }
 
         public void OnHeroInVision(GameObject hero)
         {
-            if (state != State.Patrol || hero == null)
+            if (boss != null || state != State.Patrol || hero == null)
                 return;
 
             var targetCreature = hero.GetComponentInParent<Creature>();
@@ -105,6 +117,14 @@ namespace Creatures.Mobs
 
         private void Update()
         {
+            if (boss != null)
+            {
+                // У двух врагов отключены физические столкновения между собой.
+                if (state != State.Exploded && body.Distance(boss).isOverlapped)
+                    BeginExplosion(0f);
+                return;
+            }
+
             if (targetHero == null || state == State.Fuse || state == State.Exploded) return;
 
             if (targetHero.IsInvisible)
@@ -185,7 +205,9 @@ namespace Creatures.Mobs
                     yield break;
                 }
 
-                if (!isFirstIteration && !vision.IsTouchingLayer)
+                if (boss != null)
+                    FollowPlatform();
+                else if (!isFirstIteration && !vision.IsTouchingLayer)
                     break;
 
                 currentSpeedMultiplier = Mathf.MoveTowards(
@@ -200,6 +222,31 @@ namespace Creatures.Mobs
 
             if (state == State.Chase)
                 StartState(State.Lost, LostTarget());
+        }
+
+        private void FollowPlatform()
+        {
+            var delta = target.transform.position - transform.position;
+            if (Mathf.Abs(delta.y) < 0.8f || Mathf.Abs(rb.velocity.y) > 0.1f) return;
+
+            var ground = Physics2D.Raycast(rb.position, Vector2.down, 0.55f, LayerMask.GetMask("Ground")).collider;
+            if (ground == null) return;
+
+            if (delta.y < 0f && ground.usedByEffector)
+                StartCoroutine(DropThrough(ground));
+            else if (delta.y > 0f && Mathf.Abs(delta.x) < 2f)
+            {
+                var jumpSpeed = Mathf.Sqrt(2f * -Physics2D.gravity.y * rb.gravityScale * (delta.y + 0.25f));
+                rb.velocity = new Vector2(rb.velocity.x, jumpSpeed);
+            }
+        }
+
+        private IEnumerator DropThrough(Collider2D platform)
+        {
+            Physics2D.IgnoreCollision(body, platform, true);
+            yield return new WaitForSeconds(0.55f);
+            if (body.enabled && platform != null)
+                Physics2D.IgnoreCollision(body, platform, false);
         }
 
         private IEnumerator LostTarget()

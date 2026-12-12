@@ -90,8 +90,8 @@ namespace Creatures.Mobs.Boss
             {
                 if (phase == 3)
                 {
-                    if (currentStar == null)
-                        currentStar = Instantiate(star, starSpawn.position, Quaternion.identity, attacks);
+                    if (currentStar == null && hero != null)
+                        SummonStar();
 
                     animator.SetTrigger("melee");
                     yield return new WaitForSeconds(4.5f);
@@ -114,7 +114,31 @@ namespace Creatures.Mobs.Boss
             }
         }
 
-        // Animation Events обычной ракушки.
+        private void SummonStar()
+        {
+            var player = hero.GetComponent<Collider2D>().bounds;
+            var position = starSpawn.position;
+            position.y = player.min.y + 0.45f;
+            position.x += player.center.x < position.x ? 2.5f : -2.5f;
+
+            // На верхних ярусах выбираем дальнюю площадку на высоте ног героя.
+            var feet = new Vector2(starSpawn.position.x, player.min.y);
+            var platforms = Physics2D.OverlapBoxAll(feet, new Vector2(12f, 0.2f), 0f, LayerMask.GetMask("Ground"));
+            var distance = 1.5f;
+            foreach (var platform in platforms)
+            {
+                if (!platform.usedByEffector) continue;
+                var x = platform.bounds.center.x;
+                var gap = Mathf.Abs(x - player.center.x);
+                if (gap <= distance) continue;
+                position.x = x;
+                distance = gap;
+            }
+
+            currentStar = Instantiate(star, position, Quaternion.identity, attacks);
+            currentStar.GetComponent<ExplosiveMobAI>().ChaseOnArena(hero, GetComponent<Collider2D>());
+        }
+
         public void OnRangeAttack()
         {
             StartCoroutine(Shoot(phase == 1 ? 1 : burstCount));

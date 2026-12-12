@@ -1697,7 +1697,7 @@ PrefabInstance:
     - target: {fileID: 6073079778249891912, guid: c624e57cf81c241d497422cb9d31141a,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.25
+      value: 3.99
       objectReference: {fileID: 0}
     - target: {fileID: 6073079778249891912, guid: c624e57cf81c241d497422cb9d31141a,
         type: 3}
@@ -1877,7 +1877,7 @@ PrefabInstance:
     - target: {fileID: 6073079778249891912, guid: c624e57cf81c241d497422cb9d31141a,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.9
+      value: 9.08
       objectReference: {fileID: 0}
     - target: {fileID: 6073079778249891912, guid: c624e57cf81c241d497422cb9d31141a,
         type: 3}
@@ -2742,8 +2742,9 @@ MonoBehaviour:
       _value: 20
     Perks:
       used:
-        _value: 
-      unlocked: []
+        _value: double-jump
+      unlocked:
+      - double-jump
     Levels:
       progress: []
   defaultCheckPoint: boss-checkpoint1
@@ -2891,8 +2892,8 @@ MonoBehaviour:
   ceiling: {fileID: 835206848}
   starSpawn: {fileID: 127024544}
   attacks: {fileID: 910317561}
-  burstCount: 3
-  counterDelay: 2
+  burstCount: 5
+  counterDelay: 1
 --- !u!95 &644507146
 Animator:
   serializedVersion: 3
@@ -3741,7 +3742,7 @@ PrefabInstance:
     - target: {fileID: 4866665790555506690, guid: b85dae38a431644bab73939faacf1072,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.9
+      value: 9.08
       objectReference: {fileID: 0}
     - target: {fileID: 4866665790555506690, guid: b85dae38a431644bab73939faacf1072,
         type: 3}
@@ -6528,7 +6529,7 @@ PrefabInstance:
     - target: {fileID: 5535642797364195588, guid: b45cd2e59350747e795fd257ed7a59fb,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.5
+      value: 6.54
       objectReference: {fileID: 0}
     - target: {fileID: 5535642797364195588, guid: b45cd2e59350747e795fd257ed7a59fb,
         type: 3}
@@ -6597,7 +6598,7 @@ PrefabInstance:
     - target: {fileID: 4866665790555506690, guid: b85dae38a431644bab73939faacf1072,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.25
+      value: 3.99
       objectReference: {fileID: 0}
     - target: {fileID: 4866665790555506690, guid: b85dae38a431644bab73939faacf1072,
         type: 3}

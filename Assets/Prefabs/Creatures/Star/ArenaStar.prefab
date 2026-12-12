@@ -29,12 +29,12 @@ PrefabInstance:
     - target: {fileID: 5480624032103380802, guid: f365c0072e4dc4c48ad9d9edaa0a75ca,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.67
+      value: 6.8022237
       objectReference: {fileID: 0}
     - target: {fileID: 5480624032103380802, guid: f365c0072e4dc4c48ad9d9edaa0a75ca,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.43
+      value: 2.491292
       objectReference: {fileID: 0}
     - target: {fileID: 5480624032103380802, guid: f365c0072e4dc4c48ad9d9edaa0a75ca,
         type: 3}
@@ -79,7 +79,17 @@ PrefabInstance:
     - target: {fileID: 5480624032103380805, guid: f365c0072e4dc4c48ad9d9edaa0a75ca,
         type: 3}
       propertyPath: m_Name
-      value: Star
+      value: ArenaStar
+      objectReference: {fileID: 0}
+    - target: {fileID: 5480624032829068605, guid: f365c0072e4dc4c48ad9d9edaa0a75ca,
+        type: 3}
+      propertyPath: m_Size.y
+      value: 1.0322356
+      objectReference: {fileID: 0}
+    - target: {fileID: 5480624032829068605, guid: f365c0072e4dc4c48ad9d9edaa0a75ca,
+        type: 3}
+      propertyPath: m_Offset.y
+      value: 0.016117811
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 5480624032103380830, guid: f365c0072e4dc4c48ad9d9edaa0a75ca, type: 3}
