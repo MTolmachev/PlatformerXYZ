@@ -2779,12 +2779,15 @@ MonoBehaviour:
       _value: 20
     Perks:
       used:
-        _value: double-jump
+        _value: super-throw
       unlocked:
+      - super-throw
+      - invisibility
       - double-jump
     Levels:
       progress: []
   defaultCheckPoint: boss-checkpoint1
+  restoreHealth: 1
 --- !u!4 &619375323
 Transform:
   m_ObjectHideFlags: 0
@@ -3660,6 +3663,7 @@ Transform:
   - {fileID: 163242478}
   - {fileID: 1102770710}
   - {fileID: 182058726}
+  - {fileID: 2100400001}
   m_Father: {fileID: 0}
   m_RootOrder: 11
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -7048,3 +7052,38 @@ MonoBehaviour:
   prefab: {fileID: 7509153539458339612, guid: 5c2ab90aa868760499437b82ae912a40, type: 3}
   inParent: 0
   usePool: 0
+--- !u!1001 &2100400000
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1070047039}
+    m_Modifications:
+    - target: {fileID: 5480624032103380802, guid: 170d78678be34bab9015e243676c5cb7,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5480624032103380802, guid: 170d78678be34bab9015e243676c5cb7,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 5480624032103380802, guid: 170d78678be34bab9015e243676c5cb7,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 5480624032103380802, guid: 170d78678be34bab9015e243676c5cb7,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 170d78678be34bab9015e243676c5cb7, type: 3}
+--- !u!4 &2100400001 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5480624032103380802, guid: 170d78678be34bab9015e243676c5cb7,
+    type: 3}
+  m_PrefabInstance: {fileID: 2100400000}
+  m_PrefabAsset: {fileID: 0}

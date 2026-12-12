@@ -1,4 +1,5 @@
-﻿using System;
+using System;
+using System.Collections.Generic;
 using Model.Data.Properties;
 using UnityEngine;
 
@@ -14,6 +15,7 @@ namespace Model.Data
         public IntProperty Hp = new IntProperty();
         public PerksData Perks = new PerksData();
         public LevelData Levels = new LevelData();
+        public List<Vector2> CollectedGems = new List<Vector2>();
         
         public PlayerData Clone()
         {

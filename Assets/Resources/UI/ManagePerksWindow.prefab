@@ -1588,7 +1588,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7299680305014544277
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2148,9 +2148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c8b7e42f488446fbc3ce277fd32760c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buyButton: {fileID: 6226634570942913768}
   useButton: {fileID: 7000792445820161915}
-  price: {fileID: 6040401827861657098}
   info: {fileID: 7000792446798984314}
   container: {fileID: 7000792445430781419}
 --- !u!1 &7000792445336413718
@@ -2869,7 +2867,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7000792445863684398
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3025,7 +3023,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7000792446099639386
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3298,7 +3296,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7000792446464331391
 RectTransform:
   m_ObjectHideFlags: 0

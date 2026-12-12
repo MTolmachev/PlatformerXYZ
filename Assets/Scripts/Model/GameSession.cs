@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using Components.LevelManagement;
 using Model.Data;
 using Model.Definitions;
@@ -14,6 +13,19 @@ namespace Model
     {
         [SerializeField] private PlayerData playerData;
         [SerializeField] private string defaultCheckPoint;
+        [SerializeField, PerkId] private string rewardPerk;
+        [SerializeField] private bool restoreHealth;
+
+        public string NewPerk { get; private set; }
+        private Transform hero;
+        private CheckPointComponent activeCheckpoint;
+        public bool CanUpgrade => activeCheckpoint != null && IsNear(activeCheckpoint.transform, 1.6f);
+
+        public bool IsNear(Transform target, float radius)
+        {
+            return hero != null && Vector2.Distance(hero.position, target.position) <= radius;
+        }
+
         public PlayerData Data => playerData;
 
         private PlayerData _savedData;
@@ -32,35 +44,41 @@ namespace Model
             
             if (existsSession != null)
             {
-                existsSession.StartSession(defaultCheckPoint);
+                existsSession.StartSession(this);
                 Destroy(gameObject);
                 return;
             }
         
-            Save();
             InitModels();
             Data.Hp.Value = (int) StatsModel.GetValue(StatId.Hp);
             DontDestroyOnLoad(this);
             SceneManager.sceneLoaded += OnSceneLoaded;
-            StartSession(defaultCheckPoint);
+            StartSession(this);
         }
 
-        private void StartSession(string defaultCheckpoint)
+        private void StartSession(GameSession level)
         {
-            SetChecked(defaultCheckpoint);
-            
-            LoadHud();
-            SpawnHero();
-        }
-
-        private void SpawnHero()
-        {
-            var checkpoints = FindObjectsOfType<CheckPointComponent>();
-            var lastCheckPoint = checkPoints.Last();
-            foreach (var checkpoint in checkpoints)
+            NewPerk = null;
+            if (!_isReloading)
             {
-                if (checkpoint.Id != lastCheckPoint) continue;
-                checkpoint.SpawnHero();
+                checkPoints.Clear();
+                Data.CollectedGems.Clear();
+                checkPoints.Add(level.defaultCheckPoint);
+                GrantReward(level.rewardPerk);
+
+                if (level.restoreHealth)
+                    Data.Hp.Value = (int) StatsModel.GetValue(StatId.Hp);
+                Save();
+            }
+
+            _isReloading = false;
+            LoadHud();
+            var lastId = checkPoints[checkPoints.Count - 1];
+            foreach (var checkpoint in FindObjectsOfType<CheckPointComponent>())
+            {
+                if (checkpoint.Id != lastId) continue;
+                activeCheckpoint = checkpoint;
+                hero = checkpoint.SpawnHero();
                 break;
             }
         }
@@ -73,7 +91,7 @@ namespace Model
             PerksModel = new PerksModel(Data);
             trash.Retain(PerksModel);
 
-            StatsModel = new StatsModel(Data);
+            StatsModel = new StatsModel(Data, () => CanUpgrade);
             trash.Retain(StatsModel);
 
             ShopModel = new ShopModel(Data);
@@ -103,17 +121,16 @@ namespace Model
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            if (_isReloading)
-            {
-                _isReloading = false;
-            }
-            else
-            {
-                _savedData = playerData.Clone();
-            }
+            if (mode == LoadSceneMode.Single && scene.name == "MainMenu")
+                Destroy(gameObject);
         }
 
-        private void Save()
+        public void SavePreparation()
+        {
+            if (CanUpgrade) Save();
+        }
+
+        public void Save()
         {
             _savedData = playerData.Clone();
         }
@@ -136,9 +153,18 @@ namespace Model
             return checkPoints.Contains(id);
         }
         
-        public void SetChecked(string id)
+        private void GrantReward(string perkId)
         {
+            if (!string.IsNullOrEmpty(perkId) && PerksModel.Grant(perkId))
+                NewPerk = perkId;
+        }
+
+        public void SetChecked(CheckPointComponent checkpoint)
+        {
+            var id = checkpoint.Id;
             if (IsChecked(id)) return;
+            activeCheckpoint = checkpoint;
+            GrantReward(checkpoint.RewardPerk);
             Save();
             checkPoints.Add(id);
         }

@@ -17,15 +17,17 @@ namespace Model.Definitions.Repositories
         [SerializeField] private string id;
         [SerializeField] private Sprite icon;
         [SerializeField] private string info;
-        [SerializeField] private ItemWithCount price;
         [SerializeField] private float cooldown;
+        [SerializeField] private bool isPassive;
+        [SerializeField] private string unlockHint;
 
         
         public string Id => id;
         public Sprite Icon => icon;
         public string Info => info;
-        public ItemWithCount Price => price;
         public float Cooldown => cooldown;
+        public bool IsPassive => isPassive;
+        public string UnlockHint => unlockHint;
     }
 
     [Serializable]

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 
 namespace UI
@@ -8,6 +8,20 @@ namespace UI
         private static readonly int Show = Animator.StringToHash("Show");
         private static readonly int Hide = Animator.StringToHash("Hide");
         private Animator animator;
+
+        private bool pausedGame;
+
+        protected void PauseGame()
+        {
+            if (Time.timeScale == 0f) return;
+            pausedGame = true;
+            Time.timeScale = 0f;
+        }
+
+        private void OnDisable()
+        {
+            if (pausedGame) Time.timeScale = 1f;
+        }
 
         protected virtual void Start()
         {

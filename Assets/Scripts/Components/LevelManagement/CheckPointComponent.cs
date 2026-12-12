@@ -1,5 +1,6 @@
-﻿using Components.GOBased;
+using Components.GOBased;
 using Model;
+using Model.Definitions;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -9,10 +10,12 @@ namespace Components.LevelManagement
     public class CheckPointComponent : MonoBehaviour
     {
         [SerializeField] private string id;
+        [SerializeField, PerkId] private string rewardPerk;
         [SerializeField] private UnityEvent setChecked;
         [SerializeField] private UnityEvent setUnchecked;
         [SerializeField] private SpawnComponent heroSpawner;
         public string Id => id;
+        public string RewardPerk => rewardPerk;
         
         private GameSession gameSession;
         
@@ -28,13 +31,13 @@ namespace Components.LevelManagement
 
         public void Check()
         {
-            gameSession.SetChecked(id);
+            gameSession.SetChecked(this);
             setChecked?.Invoke();
         }
 
-        public void SpawnHero()
+        public Transform SpawnHero()
         {
-            heroSpawner.Spawn();
+            return heroSpawner.SpawnAndGet().transform;
         }
         
     }

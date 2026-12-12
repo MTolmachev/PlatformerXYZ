@@ -4150,11 +4150,14 @@ MonoBehaviour:
       _value: 0
     Perks:
       used:
-        _value: 
-      unlocked: []
+        _value: super-throw
+      unlocked:
+      - double-jump
+      - super-throw
     Levels:
       progress: []
   defaultCheckPoint: level3-checkpoint1
+  rewardPerk: invisibility
 --- !u!4 &973216854
 Transform:
   m_ObjectHideFlags: 0
@@ -11229,6 +11232,11 @@ Transform:
   - {fileID: 329840615}
   - {fileID: 2079483030}
   - {fileID: 1407794431}
+  - {fileID: 2100400001}
+  - {fileID: 2100400003}
+  - {fileID: 2100400005}
+  - {fileID: 2100400007}
+  - {fileID: 2100400009}
   m_Father: {fileID: 0}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -11653,3 +11661,203 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d0c1f3dcdba6c4747a1c628e3c228f99, type: 3}
+--- !u!1001 &2100400000
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1997748594}
+    m_Modifications:
+    - target: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 31
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -17.78563
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.8726
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.37402344
+      objectReference: {fileID: 0}
+    - target: {fileID: 8952948847994094135, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_Name
+      value: Gem - Opening platform
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1992a646e97a4658ba029c334d0035ff, type: 3}
+--- !u!4 &2100400001 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+    type: 3}
+  m_PrefabInstance: {fileID: 2100400000}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2100400002
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1997748594}
+    m_Modifications:
+    - target: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 32
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 11.81437
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 8.9126
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.37402344
+      objectReference: {fileID: 0}
+    - target: {fileID: 8952948847994094135, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_Name
+      value: Gem - Upper platform
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1992a646e97a4658ba029c334d0035ff, type: 3}
+--- !u!4 &2100400003 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+    type: 3}
+  m_PrefabInstance: {fileID: 2100400002}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2100400004
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1997748594}
+    m_Modifications:
+    - target: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 33
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 29.76437
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 8.9126
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.37402344
+      objectReference: {fileID: 0}
+    - target: {fileID: 8952948847994094135, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_Name
+      value: Gem - Landing
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1992a646e97a4658ba029c334d0035ff, type: 3}
+--- !u!4 &2100400005 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+    type: 3}
+  m_PrefabInstance: {fileID: 2100400004}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2100400006
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1997748594}
+    m_Modifications:
+    - target: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 34
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.24437
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.8726
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.37402344
+      objectReference: {fileID: 0}
+    - target: {fileID: 8952948847994094135, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_Name
+      value: Gem - Chest alcove
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1992a646e97a4658ba029c334d0035ff, type: 3}
+--- !u!4 &2100400007 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+    type: 3}
+  m_PrefabInstance: {fileID: 2100400006}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2100400008
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1997748594}
+    m_Modifications:
+    - target: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 18.71437
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 9.9426
+      objectReference: {fileID: 0}
+    - target: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.37402344
+      objectReference: {fileID: 0}
+    - target: {fileID: 8952948847994094135, guid: 1992a646e97a4658ba029c334d0035ff,
+        type: 3}
+      propertyPath: m_Name
+      value: Gem - Above the island
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1992a646e97a4658ba029c334d0035ff, type: 3}
+--- !u!4 &2100400009 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7135816874433821687, guid: 1992a646e97a4658ba029c334d0035ff,
+    type: 3}
+  m_PrefabInstance: {fileID: 2100400008}
+  m_PrefabAsset: {fileID: 0}

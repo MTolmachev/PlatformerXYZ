@@ -1,5 +1,4 @@
-﻿using System;
-using System.Net.Mime;
+using System;
 using System.Collections.Generic;
 using Model.Data;
 using Model.Data.Properties;
@@ -20,10 +19,16 @@ namespace Model.Models
         public PerksModel(PlayerData data)
         {
             this.data = data;
-            InterfaceSelection.Value = DefsFacade.I.Perks.All[0].Id;
+            var perks = DefsFacade.I.Perks.All;
+            if (perks.Length > 0) InterfaceSelection.Value = perks[0].Id;
             
             trash.Retain(data.Perks.Used.Subscribe((x,y) => OnChanged?.Invoke()));
             trash.Retain(InterfaceSelection.Subscribe((x,y) => OnChanged?.Invoke()));
+
+            var used = data.Perks.Used.Value;
+            if (!string.IsNullOrEmpty(used) &&
+                (!data.Perks.IsUnlocked(used) || DefsFacade.I.Perks.Get(used).IsPassive))
+                data.Perks.Used.Value = string.Empty;
         }
 
         public IDisposable Subscribe(Action call)
@@ -33,11 +38,11 @@ namespace Model.Models
         }
 
         public string Used => data.Perks.Used.Value;
-        public bool IsSuperThrowSupported => data.Perks.Used.Value == "super-throw"; 
-        public bool IsDoubleJumpSupported => data.Perks.Used.Value == "double-jump";
+        public bool IsSuperThrowSupported => IsUsed("super-throw");
+        public bool IsDoubleJumpSupported => IsUnlocked("double-jump");
         public bool TryUse(string id)
         {
-            if (!IsUsed(id)) return false;
+            if (!IsUsed(id) || DefsFacade.I.Perks.Get(id).IsPassive) return false;
 
             var cooldown = GetCooldown(id);
             if (!cooldown.IsReady) return false;
@@ -63,23 +68,23 @@ namespace Model.Models
             return cooldown;
         }
 
-        public void Unlock(string id)
+        public bool Grant(string id)
         {
+            if (data.Perks.IsUnlocked(id)) return false;
             var def = DefsFacade.I.Perks.Get(id);
-            var isEnoughResources = data.Inventory.IsEnough(def.Price);
-
-            if (isEnoughResources)
-            {
-                data.Inventory.Remove(def.Price.ItemId, def.Price.Count);
-                data.Perks.AddPerk(id);
-                
-                OnChanged?.Invoke();
-            }
+            if (string.IsNullOrEmpty(def.Id)) return false;
+            data.Perks.AddPerk(id);
+            InterfaceSelection.Value = id;
+            if (!def.IsPassive && string.IsNullOrEmpty(data.Perks.Used.Value))
+                data.Perks.Used.Value = id;
+            OnChanged?.Invoke();
+            return true;
         }
         
         public void UsePerk(string id)
         {
-            data.Perks.Used.Value = id;
+            if (IsUnlocked(id) && !DefsFacade.I.Perks.Get(id).IsPassive)
+                data.Perks.Used.Value = id;
         }
         
 
@@ -93,12 +98,6 @@ namespace Model.Models
             return data.Perks.IsUnlocked(perkId);
         }
 
-        public bool CanBuy(string perkId)
-        {
-            var def = DefsFacade.I.Perks.Get(perkId);
-            return data.Inventory.IsEnough(def.Price);
-        }
-        
         public void Dispose()
         {
             trash.Dispose();

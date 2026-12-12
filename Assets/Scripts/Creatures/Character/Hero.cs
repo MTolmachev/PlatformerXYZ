@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using Components;
 using Components.ColliderBased;
@@ -185,7 +185,7 @@ namespace Creatures.Character
                 MakeJump();
                 canDoubleJump = true;
             }
-            else if (canDoubleJump && session.PerksModel.TryUse("double-jump"))
+            else if (canDoubleJump && session.PerksModel.IsDoubleJumpSupported)
             {
                 MakeJump();
                 canDoubleJump = false;
@@ -209,6 +209,12 @@ namespace Creatures.Character
 
         public void Interact()
         {
+            if (session.CanUpgrade)
+            {
+                Utils.WindowUtils.CreateWindow("UI/PlayerStatsWindow");
+                return;
+            }
+
             interactionCheck.Check();
         }
 

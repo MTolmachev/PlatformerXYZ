@@ -51,7 +51,7 @@ namespace UI.Windows.Shop
             info.text = LocalizationManager.I.Localize(def.Info) + "\n\nx " + def.Item.Count;
             coins.text = string.Format(LocalizationManager.I.Localize("shop_coins"),
                 session.Data.Inventory.Count("Coin"));
-            buyButton.interactable = session.Data.Inventory.IsEnough(def.Price);
+            buyButton.interactable = session.ShopModel.CanBuy(selected);
             status.text = string.Empty;
         }
 
@@ -63,6 +63,7 @@ namespace UI.Windows.Shop
             switch (result)
             {
                 case ShopBuyResult.Success:
+                    session.SavePreparation();
                     status.text = LocalizationManager.I.Localize("shop_purchased");
                     break;
                 case ShopBuyResult.InventoryFull:

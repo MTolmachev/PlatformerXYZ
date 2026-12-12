@@ -29,14 +29,6 @@ MonoBehaviour:
       itemId: Coin
       count: 5
     info: shop_pearl_info
-  - id: Gem
-    item:
-      itemId: Gem
-      count: 1
-    price:
-      itemId: Coin
-      count: 50
-    info: shop_gem_info
   - id: Heal Potion
     item:
       itemId: HealthPotion

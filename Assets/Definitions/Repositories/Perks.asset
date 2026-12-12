@@ -15,22 +15,19 @@ MonoBehaviour:
   _collection:
   - id: double-jump
     icon: {fileID: 21300000, guid: e724acb77312c46d090e8c71f05a1fef, type: 3}
-    info: This is Double jump
-    price:
-      itemId: Gem
-      count: 2
-    cooldown: 5
+    info: perk_double_jump_info
+    cooldown: 0
+    isPassive: 1
+    unlockHint: perk_unlock_checkpoint
   - id: super-throw
     icon: {fileID: 21300000, guid: c44e040974b0b4e1d9215f8214c58c14, type: 3}
-    info: This is Super throw
-    price:
-      itemId: Gem
-      count: 10
+    info: perk_super_throw_info
     cooldown: 20
+    isPassive: 0
+    unlockHint: perk_unlock_level_1
   - id: invisibility
     icon: {fileID: 21300000, guid: d1562eec4c08945c5a7bda1bed3ba9f2, type: 3}
     info: perk_invisibility_info
-    price:
-      itemId: Gem
-      count: 10
     cooldown: 20
+    isPassive: 0
+    unlockHint: perk_unlock_level_2

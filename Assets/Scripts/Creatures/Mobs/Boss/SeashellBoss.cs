@@ -27,6 +27,9 @@ namespace Creatures.Mobs.Boss
 
         private void Start()
         {
+            // Entering the arena commits the purchases and perk selected in the room.
+            var session = FindObjectOfType<Model.GameSession>();
+            if (session != null) session.Save();
             animator = GetComponent<Animator>();
             sprite = GetComponent<SpriteRenderer>();
             hero = FindObjectOfType<Hero>();
