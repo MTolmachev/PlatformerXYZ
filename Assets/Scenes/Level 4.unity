@@ -816,7 +816,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e4b4f941eab4c42ba7a9f10306eb472, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneName: Level5(Boss)
+  sceneName: SeashellArena
 --- !u!1 &437875920
 GameObject:
   m_ObjectHideFlags: 0

@@ -32,6 +32,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level 4.unity
     guid: 2d29a23f10d74c2e807836bb116ad9cd
+  - enabled: 1
+    path: Assets/Scenes/SeashellArena.unity
+    guid: b585656b91ca1d240bf3d8b30c79e42f
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 8619825be30b1c04786d2a0b38eb85ca,
       type: 2}
