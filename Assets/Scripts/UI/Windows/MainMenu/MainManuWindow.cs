@@ -28,7 +28,7 @@ namespace UI.Windows.MainMenu
             closeAction = () =>
             {
                 var loader = FindObjectOfType<LevelLoader>();
-                loader.LoadLevel("Test");
+                loader.LoadLevel("Level 1");
             };
             Close();
         }

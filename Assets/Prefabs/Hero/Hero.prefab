@@ -500,6 +500,7 @@ MonoBehaviour:
   layer:
     serializedVersion: 2
     m_Bits: 256
+  checkGround: 1
   isTouchingLayer: 0
 --- !u!1 &7509153539377261221
 GameObject:

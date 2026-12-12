@@ -1,23 +1,22 @@
-﻿using Creatures;
-using Creatures.Character;
+﻿using Components.LevelManagement;
 using UnityEngine;
-using TMPro;
+using UnityEngine.UI;
 
 namespace Components
 {
     public class VictoryComponent : MonoBehaviour
     {
-        // [SerializeField] private Hero character;
-        // [SerializeField] private TMP_Text coinText;
-        // [SerializeField] private GameObject victoryWindow;
-    
         public void Win()
         {
-            Time.timeScale = 0f;
             var window = Resources.Load<GameObject>("UI/VictoryWindow");
-            var canvas = FindObjectOfType<Canvas>();
-            Instantiate(window, canvas.transform);
-            //coinText.text = $"Coins got: {character.GetCoinsValue()}";
+            var canvas = GameObject.FindWithTag("MainUICanvas");
+            var victoryWindow = Instantiate(window, canvas.transform);
+            victoryWindow.SetActive(true);
+
+            var exit = GetComponent<ExitLevelComponent>();
+            var button = victoryWindow.GetComponentInChildren<Button>();
+            button.onClick.AddListener(exit.ExitLevel);
+            Time.timeScale = 0f;
         }
     }
 }
