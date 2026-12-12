@@ -64,6 +64,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: be6528f44e9364c4ca0fdbb4cc3c62cb, type: 3}
   - {fileID: 21300000, guid: b643f295e43be984395594f22d59fb12, type: 3}
   - {fileID: 21300000, guid: 0c8256a5efe1c6d41a415e9496cfdd02, type: 3}
+  - {fileID: 21300000, guid: 411d2cb55ef94bc89c10d1cda173673c, type: 3}
   - {fileID: 21300000, guid: 025f88268d36ff646adb4bfb511468d6, type: 3}
   - {fileID: 21300000, guid: bf6d07964eab8a941a598791d6875405, type: 3}
   - {fileID: 21300000, guid: e724acb77312c46d090e8c71f05a1fef, type: 3}
@@ -86,6 +87,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: f728baac40614bc4096628774a220b46, type: 3}
   - {fileID: 21300000, guid: d1562eec4c08945c5a7bda1bed3ba9f2, type: 3}
   - {fileID: 21300000, guid: 0bf902fc6c488734c875f03103a46414, type: 3}
+  - {fileID: 21300000, guid: 5773553d8bb548f6a0a62c11c3aadaf0, type: 3}
   - {fileID: 21300000, guid: d26305ddcc4e14775ae43fe869487b78, type: 3}
   - {fileID: 21300000, guid: ac06126e8de30a24b9bb919aa7f726d7, type: 3}
   - {fileID: 21300000, guid: 3287e93f0279a5146a083bde09b91350, type: 3}
@@ -110,6 +112,7 @@ SpriteAtlas:
   - menu
   - item-selection
   - red
+  - perks
   - hp-big
   - blue
   - dowble-jump
@@ -132,6 +135,7 @@ SpriteAtlas:
   - inventory-tall
   - force-shiled
   - green-box-large
+  - level-up
   - SmallBar
   - yellow-box-small
   - green

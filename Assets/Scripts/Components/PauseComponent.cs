@@ -1,6 +1,7 @@
-﻿using UI.PauseMenu;
+﻿using UI;
+using UI.Windows;
 using UnityEngine;
-using UI.Windows.Shop;
+using Utils;
 
 namespace Components
 {
@@ -8,18 +9,19 @@ namespace Components
     {
         public static void Pause()
         {
-            if (FindObjectOfType<UI.Windows.VictoryWindow>() != null) return;
+            var canvas = GameObject.FindWithTag("MainUICanvas");
+            if (canvas == null) return;
 
-            var shop = FindObjectOfType<ShopWindow>();
-            if (shop != null)
+            var windows = canvas.GetComponentsInChildren<AnimatedWindow>();
+            if (windows.Length == 0)
             {
-                shop.Close();
+                WindowUtils.CreateWindow("UI/PauseMenuWindow");
                 return;
             }
 
-            if (FindObjectsOfType<PauseMenuWindow>().Length != 0) return;
-
-            Utils.WindowUtils.CreateWindow("UI/ManagePerksWindow");
+            var topWindow = windows[windows.Length - 1];
+            if (!(topWindow is VictoryWindow))
+                topWindow.Close();
         }
     }
 }

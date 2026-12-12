@@ -56,9 +56,9 @@ namespace UI.Hud
             WindowUtils.CreateWindow("UI/PlayerStatsWindow");
         }
 
-        private void UpdateHealthBar()
+        public void OnPerks()
         {
-            
+            WindowUtils.CreateWindow("UI/ManagePerksWindow");
         }
 
         private void OnDestroy()
