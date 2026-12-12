@@ -12,15 +12,17 @@ namespace Utils
         [SerializeField] private CheatItem[] cheats;
 
         private float inputTime;
+        private Keyboard keyboard;
     
         private void Awake()
         {
-            Keyboard.current.onTextInput += OnTextInput;
+            keyboard = Keyboard.current;
+            if (keyboard != null) keyboard.onTextInput += OnTextInput;
         }
 
         private void OnDestroy()
         {
-            Keyboard.current.onTextInput -= OnTextInput;
+            if (keyboard != null) keyboard.onTextInput -= OnTextInput;
         }
 
         private void OnTextInput(char inputChar)

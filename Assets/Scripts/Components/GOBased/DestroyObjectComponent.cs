@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using Utils.ObjectPool;
 
 namespace Components.GOBased
 {
@@ -8,7 +9,10 @@ namespace Components.GOBased
         
         public void DestroyObject()
         {
-            Destroy(destroyableObject);
+            if (destroyableObject != null && destroyableObject.TryGetComponent<PoolItem>(out var item))
+                item.Release();
+            else
+                Destroy(destroyableObject);
         }
     }
 }

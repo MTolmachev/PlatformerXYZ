@@ -31,7 +31,7 @@ namespace UI.Hud.QuickInventory
             var inventory = session.QuickInventory.Inventory;
             
             //create required items
-            for (var i = createdItems.Count; i < inventory.Length; i++)
+            for (var i = createdItems.Count; i < inventory.Count; i++)
             {
                 var item = Instantiate(prefab, container);
                 createdItems.Add(item);
@@ -39,14 +39,14 @@ namespace UI.Hud.QuickInventory
             
             // update data and activate
 
-            for (var i = 0; i < inventory.Length; i++)
+            for (var i = 0; i < inventory.Count; i++)
             {
                createdItems[i].SetData(inventory[i], i);
                createdItems[i].gameObject.SetActive(true);
             }
             
             // hide unused items
-            for (var i = inventory.Length; i < createdItems.Count; i++)
+            for (var i = inventory.Count; i < createdItems.Count; i++)
             {
                 createdItems[i].gameObject.SetActive(false);
             }

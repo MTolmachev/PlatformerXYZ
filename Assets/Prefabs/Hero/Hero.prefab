@@ -343,6 +343,7 @@ MonoBehaviour:
   target: {fileID: 168142849757999161}
   prefab: {fileID: 4355992580951806571, guid: 9a2e41508a8e5e246a9c58ce9d665caa, type: 3}
   inParent: 0
+  usePool: 1
 --- !u!1 &7509153538399785230
 GameObject:
   m_ObjectHideFlags: 0
@@ -435,6 +436,7 @@ MonoBehaviour:
   target: {fileID: 7509153539215971082}
   prefab: {fileID: 4355992580951806571, guid: 2f4a4bfadf6c6e644b1e13feb7879f8f, type: 3}
   inParent: 0
+  usePool: 1
 --- !u!1 &7509153539260648914
 GameObject:
   m_ObjectHideFlags: 0

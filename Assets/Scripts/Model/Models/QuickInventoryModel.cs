@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Model.Data;
 using Model.Data.Properties;
 using Model.Definitions;
@@ -12,7 +13,8 @@ namespace Model.Models
     {
         private readonly PlayerData data;
         
-        public InventoryItemData[] Inventory {get; private set;}
+        private readonly List<InventoryItemData> inventory = new List<InventoryItemData>();
+        public IReadOnlyList<InventoryItemData> Inventory => inventory;
         
         public readonly IntProperty SelectedIndex =  new IntProperty();
 
@@ -27,7 +29,7 @@ namespace Model.Models
         {
             this.data = data;
 
-            Inventory = this.data.Inventory.GetAll(ItemTag.Usable);
+            data.Inventory.GetAll(ItemTag.Usable, inventory);
             data.Inventory.OnChanged += OnChangedInventory;
         }
 
@@ -43,18 +45,24 @@ namespace Model.Models
             if (!changedItemDef.HasTag(ItemTag.Usable)) return;
 
             var selectedId = TryGetSelectedItem(out var selectedItem) ? selectedItem.Id : null;
-            Inventory = data.Inventory.GetAll(ItemTag.Usable);
+            data.Inventory.GetAll(ItemTag.Usable, inventory);
 
-            if (Inventory.Length == 0)
+            if (Inventory.Count == 0)
             {
                 SelectedIndex.Value = 0;
             }
             else
             {
-                var previousItemIndex = Array.FindIndex(Inventory, item => item.Id == selectedId);
+                var previousItemIndex = -1;
+                for (var i = 0; i < inventory.Count; i++)
+                {
+                    if (inventory[i].Id != selectedId) continue;
+                    previousItemIndex = i;
+                    break;
+                }
                 SelectedIndex.Value = previousItemIndex >= 0
                     ? previousItemIndex
-                    : Mathf.Clamp(SelectedIndex.Value, 0, Inventory.Length - 1);
+                    : Mathf.Clamp(SelectedIndex.Value, 0, Inventory.Count - 1);
             }
 
             OnChanged?.Invoke();
@@ -62,14 +70,14 @@ namespace Model.Models
 
         public void SetNextItem()
         {
-            if (Inventory.Length <= 1) return;
+            if (Inventory.Count <= 1) return;
 
-            SelectedIndex.Value = (int) Mathf.Repeat(SelectedIndex.Value + 1, Inventory.Length);
+            SelectedIndex.Value = (int) Mathf.Repeat(SelectedIndex.Value + 1, Inventory.Count);
         }
 
         public bool TryGetSelectedItem(out InventoryItemData item)
         {
-            if (Inventory.Length == 0 || SelectedIndex.Value < 0 || SelectedIndex.Value >= Inventory.Length)
+            if (Inventory.Count == 0 || SelectedIndex.Value < 0 || SelectedIndex.Value >= Inventory.Count)
             {
                 item = null;
                 return false;

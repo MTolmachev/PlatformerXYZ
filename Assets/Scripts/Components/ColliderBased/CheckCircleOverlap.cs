@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
 using Utils;
@@ -17,12 +14,14 @@ namespace Components.ColliderBased
         
         private readonly Collider2D[] interactionResult = new Collider2D[10];
 
+#if UNITY_EDITOR
         private void OnDrawGizmosSelected()
         {
-            Handles.color = HandlesUtils.TransparentRed;
-            Handles.DrawSolidDisc(transform.position, Vector3.forward, radius);
+            UnityEditor.Handles.color = HandlesUtils.TransparentRed;
+            UnityEditor.Handles.DrawSolidDisc(transform.position, Vector3.forward, radius);
         }
 
+#endif
         public void Check()
         {
             var size = Physics2D.OverlapCircleNonAlloc(
@@ -31,14 +30,15 @@ namespace Components.ColliderBased
                 interactionResult,
                 layer);
 
-            var overlaps = new List<GameObject>();
-
             for (var i = 0; i < size; i++)
             {
                 var overlapResult = interactionResult[i];
-                var isInTags = tags.Any(tag => overlapResult.CompareTag(tag));
-                if(isInTags)
+                foreach (var tagToCheck in tags)
+                {
+                    if (!overlapResult.CompareTag(tagToCheck)) continue;
                     onOverlap?.Invoke(overlapResult.gameObject);
+                    break;
+                }
             }
             
         }

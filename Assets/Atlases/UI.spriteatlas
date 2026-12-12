@@ -1,0 +1,141 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UI
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 0
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: -1
+      m_TextureCompression: 0
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 58c93c734c0eca54cb84c397513a31ae, type: 3}
+    bindAsDefault: 1
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: ff3bb160acfac475b909dfecbbe4fb54, type: 3}
+  - {fileID: 21300000, guid: ea80c3909e9bd4202a8eb016bbb94f20, type: 3}
+  - {fileID: 21300000, guid: 4ef6e4811b1ba4842a8284c8f5572b3c, type: 3}
+  - {fileID: 21300000, guid: 88e184c172c192648ac17094bef9e7db, type: 3}
+  - {fileID: 21300000, guid: 030f62d1664d64412bd537ff7799bb85, type: 3}
+  - {fileID: 21300000, guid: 2a33f8429d60a46dab63517101182fd5, type: 3}
+  - {fileID: 21300000, guid: 2d0ca062e18516340a7e175c84e289fc, type: 3}
+  - {fileID: 21300000, guid: a9aeac627528dec4b8b293c7bc602a73, type: 3}
+  - {fileID: 21300000, guid: 9ffd8ee2be5af4542aa31301c56b67b8, type: 3}
+  - {fileID: 21300000, guid: 4bf2ffe2acbf3440895401b812fc2cd5, type: 3}
+  - {fileID: 21300000, guid: 47a80e530ad925e47a31d402374fbe32, type: 3}
+  - {fileID: 21300000, guid: 288516449767f1444bf4685e193e48ca, type: 3}
+  - {fileID: 21300000, guid: 5e205d4454e5944e881996717190432d, type: 3}
+  - {fileID: 21300000, guid: 53d1c2547ceb84d91b6a48bc174aca9f, type: 3}
+  - {fileID: 21300000, guid: 16ab3584fde4e464eae1a975ce78da6f, type: 3}
+  - {fileID: 21300000, guid: be6528f44e9364c4ca0fdbb4cc3c62cb, type: 3}
+  - {fileID: 21300000, guid: b643f295e43be984395594f22d59fb12, type: 3}
+  - {fileID: 21300000, guid: 0c8256a5efe1c6d41a415e9496cfdd02, type: 3}
+  - {fileID: 21300000, guid: 025f88268d36ff646adb4bfb511468d6, type: 3}
+  - {fileID: 21300000, guid: bf6d07964eab8a941a598791d6875405, type: 3}
+  - {fileID: 21300000, guid: e724acb77312c46d090e8c71f05a1fef, type: 3}
+  - {fileID: 21300000, guid: 51cb78c7ebcff4dafb38852a33317dab, type: 3}
+  - {fileID: 21300000, guid: 8a251fd7492994f43958a500628bbb44, type: 3}
+  - {fileID: 21300000, guid: 21133b08c6d2fcd4f80f49681531a0e7, type: 3}
+  - {fileID: 21300000, guid: d6f1bd6830e0b44469384a330edb96f6, type: 3}
+  - {fileID: 21300000, guid: 5cd7cb88410c9ea41b1d82325f967414, type: 3}
+  - {fileID: 21300000, guid: 20890109c10ac4353b9eb365654cd4ee, type: 3}
+  - {fileID: 21300000, guid: c44e040974b0b4e1d9215f8214c58c14, type: 3}
+  - {fileID: 21300000, guid: ef993a0ad84553a41987ca101d080fcd, type: 3}
+  - {fileID: 21300000, guid: 38f6381af850a314192699ebab4434de, type: 3}
+  - {fileID: 21300000, guid: 7551384ae78aebe4cbe020361cf93b74, type: 3}
+  - {fileID: 21300000, guid: 7bebec6ad1ca31b4bbacd756837d691e, type: 3}
+  - {fileID: 21300000, guid: cdcab9dade6887443937c1c527a940eb, type: 3}
+  - {fileID: 21300000, guid: 87385afa5c027a14991cd154ea068ea2, type: 3}
+  - {fileID: 21300000, guid: 66d1a26ba474e40439974abb985d76aa, type: 3}
+  - {fileID: 21300000, guid: 56d1f08b002290c42a5861cb78fd5d15, type: 3}
+  - {fileID: 21300000, guid: e1eee7ace23074cf68a6d65ae9a3688c, type: 3}
+  - {fileID: 21300000, guid: f728baac40614bc4096628774a220b46, type: 3}
+  - {fileID: 21300000, guid: d1562eec4c08945c5a7bda1bed3ba9f2, type: 3}
+  - {fileID: 21300000, guid: 0bf902fc6c488734c875f03103a46414, type: 3}
+  - {fileID: 21300000, guid: d26305ddcc4e14775ae43fe869487b78, type: 3}
+  - {fileID: 21300000, guid: ac06126e8de30a24b9bb919aa7f726d7, type: 3}
+  - {fileID: 21300000, guid: 3287e93f0279a5146a083bde09b91350, type: 3}
+  - {fileID: 21300000, guid: b5ab5f3f921476340af8aaedebd61210, type: 3}
+  - {fileID: 21300000, guid: be2d61ef64cad1a42a9167a435b38088, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - Check_Mark
+  - yellow-panel
+  - yellow
+  - inventory-large
+  - S_Buff04
+  - S_Magic08
+  - yellow-box-tall
+  - geen-box-small
+  - green-box-widel
+  - I_Clover
+  - item-small
+  - common-button
+  - I_Clock
+  - S_Bow13
+  - common-button-disabled
+  - menu
+  - item-selection
+  - red
+  - hp-big
+  - blue
+  - dowble-jump
+  - S_Holy03
+  - item-selection-common
+  - yellow-pannel
+  - green-box-tall
+  - papper
+  - close
+  - sword-super-throw
+  - green-button
+  - yellow-box-wide
+  - slider-horizontal
+  - common-button-selected
+  - yellow-box-large
+  - inventory-small
+  - enemy-big
+  - inventory-wide
+  - blue
+  - inventory-tall
+  - force-shiled
+  - green-box-large
+  - SmallBar
+  - yellow-box-small
+  - green
+  - common-button-pressed
+  - slider-horizontal-handle
+  m_Tag: UI
+  m_IsVariant: 0

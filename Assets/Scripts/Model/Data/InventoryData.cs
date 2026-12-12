@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using Model.Definitions;
 using Model.Definitions.Repositories;
 using Model.Definitions.Repositories.Items;
@@ -34,17 +33,14 @@ namespace Model.Data
             return true;
         }
 
-        public InventoryItemData[] GetAll(params ItemTag[] tags)
+        public void GetAll(ItemTag tag, List<InventoryItemData> results)
         {
-            var retValue = new List<InventoryItemData>();
+            results.Clear();
             foreach (var item in inventory)
             {
-                var itemDef = DefsFacade.I.Items.Get(item.Id);
-                var isAllRequirementsMet = tags.All(x => itemDef.HasTag(x));
-                if(isAllRequirementsMet)
-                    retValue.Add(item);
+                if (DefsFacade.I.Items.Get(item.Id).HasTag(tag))
+                    results.Add(item);
             }
-            return retValue.ToArray();
         }
 
         private bool AddToStack(string id, int value)

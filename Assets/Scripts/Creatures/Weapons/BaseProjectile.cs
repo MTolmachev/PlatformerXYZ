@@ -12,9 +12,14 @@ namespace Creatures.Weapons
 
         protected virtual void Start()
         {
+            PrepareLaunch();
+        }
+
+        protected void PrepareLaunch()
+        {
             var mod = invertX ? -1 : 1;
             Direction = mod * transform.lossyScale.x > 0 ? 1 : -1;
-            Rb = GetComponent<Rigidbody2D>();
+            if (Rb == null) Rb = GetComponent<Rigidbody2D>();
         }
     }
 }

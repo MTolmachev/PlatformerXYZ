@@ -332,6 +332,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   color: {r: 1, g: 0.05, b: 0.05, a: 0.45}
+  wavePrefab: {fileID: 4355992580951806571, guid: 3a114637e4084b40bf8275e84a5b048a, type: 3}
   lineWidth: 0.12
   segments: 48
   startRadius: 0.05
