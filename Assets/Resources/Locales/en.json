@@ -7,6 +7,8 @@
     { "key": "selected_language", "value": "Selected language: {0}" },
     { "key": "button_back", "value": "Back" },
     { "key": "button_locales", "value": "Languages" },
+    { "key": "victory_title", "value": "Victory!" },
+    { "key": "victory_inventory", "value": "Inventory" },
     { "key": "button_continue", "value": "Continue" },
     { "key": "button_restart", "value": "Restart" },
     { "key": "dialog_crabby_get_gem_01", "value": "Bring me a Green Gem!" },

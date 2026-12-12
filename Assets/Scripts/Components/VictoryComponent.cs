@@ -1,22 +1,21 @@
 ﻿using Components.LevelManagement;
+using UI.Windows;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Components
 {
     public class VictoryComponent : MonoBehaviour
     {
+        private VictoryWindow victoryWindow;
+
         public void Win()
         {
-            var window = Resources.Load<GameObject>("UI/VictoryWindow");
-            var canvas = GameObject.FindWithTag("MainUICanvas");
-            var victoryWindow = Instantiate(window, canvas.transform);
-            victoryWindow.SetActive(true);
+            if (victoryWindow != null) return;
 
-            var exit = GetComponent<ExitLevelComponent>();
-            var button = victoryWindow.GetComponentInChildren<Button>();
-            button.onClick.AddListener(exit.ExitLevel);
-            Time.timeScale = 0f;
+            var window = Resources.Load<VictoryWindow>("UI/VictoryWindow");
+            var canvas = GameObject.FindWithTag("MainUICanvas");
+            victoryWindow = Instantiate(window, canvas.transform);
+            victoryWindow.Show(GetComponent<ExitLevelComponent>());
         }
     }
 }

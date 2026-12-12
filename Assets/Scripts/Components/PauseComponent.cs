@@ -8,6 +8,8 @@ namespace Components
     {
         public static void Pause()
         {
+            if (FindObjectOfType<UI.Windows.VictoryWindow>() != null) return;
+
             var shop = FindObjectOfType<ShopWindow>();
             if (shop != null)
             {

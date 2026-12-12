@@ -7,6 +7,8 @@
     { "key": "selected_language", "value": "Выбран язык: {0}" },
     { "key": "button_back", "value": "Назад" },
     { "key": "button_locales", "value": "Язык" },
+    { "key": "victory_title", "value": "Победа!" },
+    { "key": "victory_inventory", "value": "В инвентаре" },
     { "key": "button_continue", "value": "Продолжить" },
     { "key": "button_restart", "value": "Начать заново" },
     { "key": "dialog_crabby_get_gem_01", "value": "Принеси мне зелёный самоцвет!" },
