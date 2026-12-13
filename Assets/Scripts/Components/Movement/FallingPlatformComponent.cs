@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Components.Movement
 {
     [RequireComponent(typeof(BoxCollider2D))]
-    public class FallingPlatform : MonoBehaviour
+    public class FallingPlatformComponent : MonoBehaviour
     {
         [SerializeField] private Transform planks;
         [SerializeField] private float warningTime = 0.85f;
