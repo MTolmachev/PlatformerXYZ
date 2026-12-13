@@ -11,7 +11,6 @@ using Model.Definitions;
 using Model.Definitions.Repositories;
 using Model.Definitions.Repositories.Items;
 using TMPro;
-using UnityEditor.Animations;
 using UnityEngine;
 using Utils;
 
@@ -25,8 +24,8 @@ namespace Creatures.Character
         [SerializeField] private CheckCircleOverlap interactionCheck;
         
         [Header("Animation")]
-        [SerializeField] private AnimatorController armed;
-        [SerializeField] private AnimatorController unarmed;
+        [SerializeField] private RuntimeAnimatorController armed;
+        [SerializeField] private RuntimeAnimatorController unarmed;
         
         [Header("Swords")]
         [SerializeField] private Cooldown throwCooldown;
