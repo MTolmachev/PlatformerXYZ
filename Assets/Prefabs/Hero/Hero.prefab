@@ -934,7 +934,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
     m_ActionId: 278450af-1f6f-437a-b62b-0811e13ababc
-    m_ActionName: Hero/Throw[/Keyboard/rightShift]
+    m_ActionName: Hero/Throw[/Keyboard/c]
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 7509153539458339613}

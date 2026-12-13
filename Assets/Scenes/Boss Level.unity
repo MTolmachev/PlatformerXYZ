@@ -2787,7 +2787,9 @@ MonoBehaviour:
       - double-jump
     Levels:
       progress: []
+    CollectedGems: []
   defaultCheckPoint: boss-checkpoint1
+  rewardPerk: 
   restoreHealth: 1
 --- !u!4 &619375323
 Transform:
@@ -3884,6 +3886,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee2e5255e62738b4297f1235ff0f1733, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  customWindow: {fileID: 5752927625031864165, guid: 5fa88f8d7bc2e41468e2ca624e33386b,
+    type: 3}
 --- !u!114 &1262522496
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4896,6 +4900,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac0b09e7857660247b1477e93731de29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1001 &2100400000
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1070047039}
+    m_Modifications:
+    - target: {fileID: 5480624032103380802, guid: 170d78678be34bab9015e243676c5cb7,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5480624032103380802, guid: 170d78678be34bab9015e243676c5cb7,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 5480624032103380802, guid: 170d78678be34bab9015e243676c5cb7,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 5480624032103380802, guid: 170d78678be34bab9015e243676c5cb7,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 170d78678be34bab9015e243676c5cb7, type: 3}
+--- !u!4 &2100400001 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5480624032103380802, guid: 170d78678be34bab9015e243676c5cb7,
+    type: 3}
+  m_PrefabInstance: {fileID: 2100400000}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2104698377
 GameObject:
   m_ObjectHideFlags: 0
@@ -7030,6 +7069,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   id: boss-checkpoint1
+  rewardPerk: 
   setChecked:
     m_PersistentCalls:
       m_Calls: []
@@ -7053,38 +7093,3 @@ MonoBehaviour:
   prefab: {fileID: 7509153539458339612, guid: 5c2ab90aa868760499437b82ae912a40, type: 3}
   inParent: 0
   usePool: 0
---- !u!1001 &2100400000
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 1070047039}
-    m_Modifications:
-    - target: {fileID: 5480624032103380802, guid: 170d78678be34bab9015e243676c5cb7,
-        type: 3}
-      propertyPath: m_RootOrder
-      value: 9
-      objectReference: {fileID: 0}
-    - target: {fileID: 5480624032103380802, guid: 170d78678be34bab9015e243676c5cb7,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -2.35
-      objectReference: {fileID: 0}
-    - target: {fileID: 5480624032103380802, guid: 170d78678be34bab9015e243676c5cb7,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 2.48
-      objectReference: {fileID: 0}
-    - target: {fileID: 5480624032103380802, guid: 170d78678be34bab9015e243676c5cb7,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 170d78678be34bab9015e243676c5cb7, type: 3}
---- !u!4 &2100400001 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5480624032103380802, guid: 170d78678be34bab9015e243676c5cb7,
-    type: 3}
-  m_PrefabInstance: {fileID: 2100400000}
-  m_PrefabAsset: {fileID: 0}
