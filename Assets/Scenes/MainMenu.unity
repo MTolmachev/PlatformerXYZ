@@ -127,20 +127,6 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 463961170}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &58071453
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 58071449}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bee5f169a7f642ecbffe6641bb824e37, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  key: button_option
-  capitalize: 1
 --- !u!1 &258991849
 GameObject:
   m_ObjectHideFlags: 0
@@ -289,20 +275,6 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 463961170}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &273922526
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 273922522}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bee5f169a7f642ecbffe6641bb824e37, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  key: button_exit
-  capitalize: 1
 --- !u!224 &335607046 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8786754781111240067, guid: c37ae173cb2ffb045b6cafdad9b6d91b,
@@ -534,20 +506,6 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 463961170}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &492643255
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 492643251}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bee5f169a7f642ecbffe6641bb824e37, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  key: button_start
-  capitalize: 1
 --- !u!1 &726754625
 GameObject:
   m_ObjectHideFlags: 0
@@ -896,20 +854,6 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 463961170}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1612539705
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1612539701}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bee5f169a7f642ecbffe6641bb824e37, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  key: button_option
-  capitalize: 1
 --- !u!1 &1623300712
 GameObject:
   m_ObjectHideFlags: 0
@@ -1015,37 +959,9 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 463961170}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1706010439
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1706010435}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bee5f169a7f642ecbffe6641bb824e37, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  key: button_start
-  capitalize: 1
 --- !u!1 &1922138516 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8786754779903932783, guid: c37ae173cb2ffb045b6cafdad9b6d91b,
     type: 3}
   m_PrefabInstance: {fileID: 463961170}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1922138520
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1922138516}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bee5f169a7f642ecbffe6641bb824e37, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  key: button_exit
-  capitalize: 1

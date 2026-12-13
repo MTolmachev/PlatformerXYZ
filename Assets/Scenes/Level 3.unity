@@ -4140,14 +4140,14 @@ MonoBehaviour:
       _value: 0
     Perks:
       used:
-        _value: super-throw
+        _value: dash
       unlocked:
       - double-jump
-      - super-throw
+      - dash
     Levels:
       progress: []
   defaultCheckPoint: level3-checkpoint1
-  rewardPerk: invisibility
+  rewardPerk: super-throw
 --- !u!4 &973216854
 Transform:
   m_ObjectHideFlags: 0

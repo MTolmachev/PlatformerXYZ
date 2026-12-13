@@ -2,6 +2,7 @@ using Model;
 using Model.Definitions;
 using Model.Definitions.Localization;
 using Model.Definitions.Repositories;
+using UI.Localization;
 using UI.Widgets;
 using UnityEngine;
 using UnityEngine.UI;
@@ -30,6 +31,7 @@ namespace UI.Windows.Perks
 
             trash.Retain(session.PerksModel.Subscribe(OnPerksChanged));
             trash.Retain(useButton.onClick.Subscribe(OnUse));
+            LocalizationManager.I.OnLocaleChanged += OnPerksChanged;
 
             OnPerksChanged();
         }
@@ -46,16 +48,18 @@ namespace UI.Windows.Perks
 
             foreach (var label in useButton.GetComponentsInChildren<Text>(true))
             {
-                label.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+                label.font = LocaleFont.Select();
                 label.text = LocalizationManager.I.Localize(useButton.interactable ? "perk_equip" : "perk_equipped");
             }
 
-            info.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            info.font = LocaleFont.Select();
             info.resizeTextForBestFit = true;
             info.resizeTextMinSize = 5;
             info.resizeTextMaxSize = 8;
-            info.text = LocalizationManager.I.Localize(def.Info) + "\n" +
-                        LocalizationManager.I.Localize(def.IsPassive ? "perk_type_passive" : "perk_type_active") + "\n" +
+            var perkType = def.IsPassive
+                ? LocalizationManager.I.Localize("perk_type_passive")
+                : string.Format(LocalizationManager.I.Localize("perk_type_active"), def.Cooldown);
+            info.text = LocalizationManager.I.Localize(def.Info) + "\n" + perkType + "\n" +
                         LocalizationManager.I.Localize(unlocked ? "perk_learned" : def.UnlockHint);
         }
 
@@ -68,6 +72,7 @@ namespace UI.Windows.Perks
 
         private void OnDestroy()
         {
+            LocalizationManager.I.OnLocaleChanged -= OnPerksChanged;
             trash.Dispose();
         }
     }

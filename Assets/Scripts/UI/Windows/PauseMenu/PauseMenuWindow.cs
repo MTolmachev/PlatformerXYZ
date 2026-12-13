@@ -23,6 +23,11 @@ namespace UI.PauseMenu
         {
             Utils.WindowUtils.CreateWindow("UI/SettingsWindow");
         }
+
+        public void OnLanguages()
+        {
+            Utils.WindowUtils.CreateWindow("UI/LocalizationWindow");
+        }
         
         public void OnExit()
         {

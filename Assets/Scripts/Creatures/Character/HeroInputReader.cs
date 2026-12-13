@@ -76,5 +76,11 @@ namespace Creatures.Character
          if (context.performed && Time.timeScale > 0f)
             hero.UsePerk();
       }
+
+      public void OnDash(InputAction.CallbackContext context)
+      {
+         if (context.performed && Time.timeScale > 0f)
+            hero.Dash();
+      }
    }
 }

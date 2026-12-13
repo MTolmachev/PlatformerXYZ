@@ -11,7 +11,7 @@ namespace Model.Definitions.Localization
 
         public static readonly LocalizationManager I;
 
-        private StringPersistantProperty currentLocale = new StringPersistantProperty(DefaultLocale, "localization/current");
+        private readonly StringPersistantProperty currentLocale = new StringPersistantProperty(DefaultLocale, "localization/current");
         private Dictionary<string, string> localization;
         
         public event Action OnLocaleChanged;
@@ -49,7 +49,9 @@ namespace Model.Definitions.Localization
 
         public void SetLocale(string localeKey)
         {
+            if (localeKey == LocaleKey) return;
             LoadLocale(localeKey);
+            PlayerPrefs.Save();
         }
     }
 }

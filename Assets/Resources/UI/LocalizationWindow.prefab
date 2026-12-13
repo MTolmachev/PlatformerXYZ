@@ -235,6 +235,7 @@ GameObject:
   - component: {fileID: 2665079408161904709}
   - component: {fileID: 2665079408161904715}
   - component: {fileID: 2665079408161904708}
+  - component: {fileID: 8015000000000000101}
   m_Layer: 5
   m_Name: LocaleItem
   m_TagString: Untagged
@@ -867,7 +868,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bee5f169a7f642ecbffe6641bb824e37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: menu_title
+  key: language_title
   capitalize: 0
 --- !u!1 &7150498640318365694
 GameObject:
@@ -962,3 +963,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   key: button_back
   capitalize: 1
+--- !u!114 &8015000000000000101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2665079408161904710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60177391dbf7492aa24e97f6075436b6, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  englishWorldText: ''

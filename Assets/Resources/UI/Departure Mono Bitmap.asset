@@ -1,0 +1,338 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &-5496273784161182765
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Departure Mono Bitmap Material
+  m_Shader: {fileID: 4800000, guid: 1e3b057af24249748ff873be7fafee47, type: 3}
+  m_ShaderKeywords: 
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 3605864572426111489}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _DiffusePower: 1
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
+  m_Name: Departure Mono Bitmap
+  m_EditorClassIdentifier: 
+  hashCode: -1951353036
+  material: {fileID: -5496273784161182765}
+  materialHashCode: -84996204
+  m_Version: 1.1.0
+  m_SourceFontFileGUID: dea7fac60a054a3ebd7277a106e0961c
+  m_SourceFontFile_EditorRef: {fileID: 12800000, guid: dea7fac60a054a3ebd7277a106e0961c,
+    type: 3}
+  m_SourceFontFile: {fileID: 12800000, guid: dea7fac60a054a3ebd7277a106e0961c, type: 3}
+  m_AtlasPopulationMode: 1
+  m_FaceInfo:
+    m_FaceIndex: 0
+    m_FamilyName: Departure Mono
+    m_StyleName: Regular
+    m_PointSize: 22
+    m_Scale: 1
+    m_LineHeight: 28
+    m_AscentLine: 22
+    m_CapLine: 16
+    m_MeanLine: 12
+    m_Baseline: 0
+    m_DescentLine: -6
+    m_SuperscriptOffset: 22
+    m_SuperscriptSize: 0.5
+    m_SubscriptOffset: -6
+    m_SubscriptSize: 0.5
+    m_UnderlineOffset: -2.8
+    m_UnderlineThickness: 1.2
+    m_StrikethroughOffset: 4.8
+    m_StrikethroughThickness: 1.2
+    m_TabWidth: 14
+  m_GlyphTable:
+  - m_Index: 839
+    m_Metrics:
+      m_Width: 7
+      m_Height: 20
+      m_HorizontalBearingX: 3
+      m_HorizontalBearingY: 18
+      m_HorizontalAdvance: 14
+    m_GlyphRect:
+      m_X: 1
+      m_Y: 1
+      m_Width: 6
+      m_Height: 20
+    m_Scale: 1
+    m_AtlasIndex: 0
+  - m_Index: 35
+    m_Metrics:
+      m_Width: 11
+      m_Height: 16
+      m_HorizontalBearingX: 1
+      m_HorizontalBearingY: 16
+      m_HorizontalAdvance: 14
+    m_GlyphRect:
+      m_X: 9
+      m_Y: 1
+      m_Width: 10
+      m_Height: 16
+    m_Scale: 1
+    m_AtlasIndex: 0
+  - m_Index: 840
+    m_Metrics:
+      m_Width: 7
+      m_Height: 20
+      m_HorizontalBearingX: 3
+      m_HorizontalBearingY: 18
+      m_HorizontalAdvance: 14
+    m_GlyphRect:
+      m_X: 21
+      m_Y: 1
+      m_Width: 6
+      m_Height: 20
+    m_Scale: 1
+    m_AtlasIndex: 0
+  - m_Index: 813
+    m_Metrics:
+      m_Width: 11
+      m_Height: 4
+      m_HorizontalBearingX: 1
+      m_HorizontalBearingY: 4
+      m_HorizontalAdvance: 14
+    m_GlyphRect:
+      m_X: 9
+      m_Y: 19
+      m_Width: 10
+      m_Height: 4
+    m_Scale: 1
+    m_AtlasIndex: 0
+  - m_Index: 834
+    m_Metrics:
+      m_Width: 11
+      m_Height: 2
+      m_HorizontalBearingX: 1
+      m_HorizontalBearingY: 2
+      m_HorizontalAdvance: 14
+    m_GlyphRect:
+      m_X: 21
+      m_Y: 23
+      m_Width: 10
+      m_Height: 2
+    m_Scale: 1
+    m_AtlasIndex: 0
+  m_CharacterTable:
+  - m_ElementType: 1
+    m_Unicode: 91
+    m_GlyphIndex: 839
+    m_Scale: 1
+  - m_ElementType: 1
+    m_Unicode: 69
+    m_GlyphIndex: 35
+    m_Scale: 1
+  - m_ElementType: 1
+    m_Unicode: 93
+    m_GlyphIndex: 840
+    m_Scale: 1
+  - m_ElementType: 1
+    m_Unicode: 8230
+    m_GlyphIndex: 813
+    m_Scale: 1
+  - m_ElementType: 1
+    m_Unicode: 95
+    m_GlyphIndex: 834
+    m_Scale: 1
+  m_AtlasTextures:
+  - {fileID: 3605864572426111489}
+  m_AtlasTextureIndex: 0
+  m_IsMultiAtlasTexturesEnabled: 0
+  m_UsedGlyphRects:
+  - m_X: 0
+    m_Y: 0
+    m_Width: 8
+    m_Height: 22
+  - m_X: 8
+    m_Y: 0
+    m_Width: 12
+    m_Height: 18
+  - m_X: 20
+    m_Y: 0
+    m_Width: 8
+    m_Height: 22
+  - m_X: 8
+    m_Y: 18
+    m_Width: 12
+    m_Height: 6
+  - m_X: 20
+    m_Y: 22
+    m_Width: 12
+    m_Height: 4
+  m_FreeGlyphRects:
+  - m_X: 0
+    m_Y: 22
+    m_Width: 8
+    m_Height: 10
+  - m_X: 28
+    m_Y: 0
+    m_Width: 4
+    m_Height: 22
+  - m_X: 0
+    m_Y: 26
+    m_Width: 32
+    m_Height: 6
+  - m_X: 0
+    m_Y: 24
+    m_Width: 20
+    m_Height: 8
+  m_fontInfo:
+    Name: 
+    PointSize: 0
+    Scale: 0
+    CharacterCount: 0
+    LineHeight: 0
+    Baseline: 0
+    Ascender: 0
+    CapHeight: 0
+    Descender: 0
+    CenterLine: 0
+    SuperscriptOffset: 0
+    SubscriptOffset: 0
+    SubSize: 0
+    Underline: 0
+    UnderlineThickness: 0
+    strikethrough: 0
+    strikethroughThickness: 0
+    TabWidth: 0
+    Padding: 0
+    AtlasWidth: 0
+    AtlasHeight: 0
+  atlas: {fileID: 0}
+  m_AtlasWidth: 32
+  m_AtlasHeight: 32
+  m_AtlasPadding: 1
+  m_AtlasRenderMode: 4122
+  m_glyphInfoList: []
+  m_KerningTable:
+    kerningPairs: []
+  m_FontFeatureTable:
+    m_GlyphPairAdjustmentRecords: []
+  fallbackFontAssets: []
+  m_FallbackFontAssetTable: []
+  m_CreationSettings:
+    sourceFontFileName: 
+    sourceFontFileGUID: 
+    pointSizeSamplingMode: 0
+    pointSize: 0
+    padding: 0
+    packingMode: 0
+    atlasWidth: 0
+    atlasHeight: 0
+    characterSetSelectionMode: 0
+    characterSequence: 
+    referencedFontAssetGUID: 
+    referencedTextAssetGUID: 
+    fontStyle: 0
+    fontStyleModifier: 0
+    renderMode: 0
+    includeFontFeatures: 0
+  m_FontWeightTable:
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  fontWeights: []
+  normalStyle: 0
+  normalSpacingOffset: 0
+  boldStyle: 0.75
+  boldSpacing: 7
+  italicStyle: 35
+  tabSize: 10
+--- !u!28 &3605864572426111489
+Texture2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Departure Mono Atlas
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_ForcedFallbackFormat: 4
+  m_DownscaleFallback: 0
+  serializedVersion: 2
+  m_Width: 32
+  m_Height: 32
+  m_CompleteImageSize: 1024
+  m_TextureFormat: 1
+  m_MipCount: 1
+  m_IsReadable: 1
+  m_IgnoreMasterTextureLimit: 0
+  m_IsPreProcessed: 0
+  m_StreamingMipmaps: 0
+  m_StreamingMipmapsPriority: 0
+  m_AlphaIsTransparency: 0
+  m_ImageCount: 1
+  m_TextureDimension: 2
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 0
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 0
+    m_WrapV: 0
+    m_WrapW: 0
+  m_LightmapFormat: 0
+  m_ColorSpace: 0
+  image data: 1024
+  _typelessdata: 000000000000000000000000000000000000000000000000000000000000000000ffffffffffff0000ffffffffffffffffffff0000ffffffffffff000000000000ffffffffffff0000ffffffffffffffffffff0000ffffffffffff000000000000ffff000000000000ffff0000000000000000000000000000ffff000000000000ffff000000000000ffff0000000000000000000000000000ffff000000000000ffff000000000000ffff0000000000000000000000000000ffff000000000000ffff000000000000ffff0000000000000000000000000000ffff000000000000ffff000000000000ffff0000000000000000000000000000ffff000000000000ffff000000000000ffff0000000000000000000000000000ffff000000000000ffff000000000000ffffffffffffffff0000000000000000ffff000000000000ffff000000000000ffffffffffffffff0000000000000000ffff000000000000ffff000000000000ffff0000000000000000000000000000ffff000000000000ffff000000000000ffff0000000000000000000000000000ffff000000000000ffff000000000000ffff0000000000000000000000000000ffff000000000000ffff000000000000ffff0000000000000000000000000000ffff000000000000ffff000000000000ffffffffffffffffffff000000000000ffff000000000000ffff000000000000ffffffffffffffffffff000000000000ffff000000000000ffff00000000000000000000000000000000000000000000ffff000000000000ffff00000000000000000000000000000000000000000000ffff000000000000ffffffffffff0000ffff0000ffff0000ffff0000ffffffffffff000000000000ffffffffffff0000ffff0000ffff0000ffff0000ffffffffffff0000000000000000000000000000ffff0000ffff0000ffff00000000000000000000000000000000000000000000ffff0000ffff0000ffff00000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffff00000000000000000000000000000000000000000000ffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  m_StreamData:
+    offset: 0
+    size: 0
+    path: 

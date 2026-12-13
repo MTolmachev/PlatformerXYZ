@@ -2,6 +2,7 @@
 using System.Collections;
 using Model.Data;
 using Model.Definitions.Localization;
+using UI.Localization;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Events;
@@ -34,8 +35,22 @@ namespace UI.Hud.Dialogs
         private void Start()
         {
             sfxSource = AudioUtils.FindSfxSource();
+            text.font = LocaleFont.Select();
+            LocalizationManager.I.OnLocaleChanged += RefreshSentence;
         }
 
+        private void OnDestroy()
+        {
+            LocalizationManager.I.OnLocaleChanged -= RefreshSentence;
+        }
+
+        private void RefreshSentence()
+        {
+            text.font = LocaleFont.Select();
+            if (data == null || !container.activeSelf || currentSentence >= data.SentenceKeys.Length) return;
+            StopTypeAnimation();
+            text.text = GetCurrentSentence();
+        }
 
         public void ShowDialog(DialogData data, UnityEvent onComplete = null)
         {

@@ -263,6 +263,7 @@ GameObject:
   - component: {fileID: 1154258045}
   - component: {fileID: 1154258047}
   - component: {fileID: 1154258046}
+  - component: {fileID: 8000000000000000101}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -534,3 +535,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animator: {fileID: 1932751517}
   tranditionTime: 2
+--- !u!114 &8000000000000000101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1154258044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bee5f169a7f642ecbffe6641bb824e37, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  key: loading
+  capitalize: 0

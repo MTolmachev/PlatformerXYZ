@@ -2,6 +2,7 @@
 using Model.Definitions.Localization;
 using Model;
 using Model.Definitions;
+using UI.Localization;
 using UI.Widgets;
 using UnityEngine;
 using UnityEngine.UI;
@@ -29,6 +30,7 @@ namespace UI.Hud
             session = FindObjectOfType<GameSession>();
             trader = FindObjectOfType<ShowShopComponent>();
             CreateHint();
+            LocalizationManager.I.OnLocaleChanged += RefreshHintLanguage;
             session.Data.Hp.OnChanged += OnHealthChanged;
             OnHealthChanged(session.Data.Hp.Value, 0);
         }
@@ -47,11 +49,22 @@ namespace UI.Hud
             hint = new GameObject("Message", typeof(Text)).GetComponent<Text>();
             hint.transform.SetParent(rect, false);
             hint.rectTransform.sizeDelta = rect.sizeDelta;
-            hint.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            hint.font = LocaleFont.Select();
             hint.fontSize = 9;
+            hint.resizeTextForBestFit = true;
+            hint.resizeTextMinSize = 6;
+            hint.resizeTextMaxSize = 9;
             hint.alignment = TextAnchor.MiddleCenter;
             hint.color = new Color32(255, 228, 155, 255);
             hint.raycastTarget = false;
+        }
+
+        private void RefreshHintLanguage()
+        {
+            hint.font = LocaleFont.Select();
+            lastGems = -1;
+            if (!string.IsNullOrEmpty(shownPerk) && Time.time < rewardUntil)
+                hint.text = LocalizationManager.I.Localize("got_" + shownPerk);
         }
 
         private void UpdateHint()
@@ -130,6 +143,7 @@ namespace UI.Hud
 
         private void OnDestroy()
         {
+            LocalizationManager.I.OnLocaleChanged -= RefreshHintLanguage;
             if (session != null)
                 session.Data.Hp.OnChanged -= OnHealthChanged;
         }

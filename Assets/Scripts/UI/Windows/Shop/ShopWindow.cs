@@ -3,6 +3,7 @@ using Model.Definitions;
 using Model.Definitions.Localization;
 using Model.Definitions.Repositories;
 using Model.Models;
+using UI.Localization;
 using UI.Widgets;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,6 +25,7 @@ namespace UI.Windows.Shop
         private DataGroup<ShopDef, ShopItemWidget> dataGroup;
         private GameSession session;
         private float defaultTimeScale;
+        private string statusKey;
 
         private void Awake()
         {
@@ -39,6 +41,7 @@ namespace UI.Windows.Shop
 
             trash.Retain(session.ShopModel.Subscribe(OnShopChanged));
             trash.Retain(buyButton.onClick.Subscribe(OnBuy));
+            LocalizationManager.I.OnLocaleChanged += RefreshText;
             OnShopChanged();
         }
 
@@ -48,11 +51,23 @@ namespace UI.Windows.Shop
             var selected = session.ShopModel.InterfaceSelection.Value;
             var def = DefsFacade.I.Shop.Get(selected);
             price.SetData(def.Price);
-            info.text = LocalizationManager.I.Localize(def.Info) + "\n\nx " + def.Item.Count;
+            buyButton.interactable = session.ShopModel.CanBuy(selected);
+            statusKey = null;
+            RefreshText();
+        }
+
+        private void RefreshText()
+        {
+            var font = LocaleFont.Select();
+            info.font = font;
+            coins.font = font;
+            status.font = font;
+            var def = DefsFacade.I.Shop.Get(session.ShopModel.InterfaceSelection.Value);
+            info.text = string.Format(LocalizationManager.I.Localize("shop_item_details"),
+                LocalizationManager.I.Localize(def.Info), def.Item.Count);
             coins.text = string.Format(LocalizationManager.I.Localize("shop_coins"),
                 session.Data.Inventory.Count("Coin"));
-            buyButton.interactable = session.ShopModel.CanBuy(selected);
-            status.text = string.Empty;
+            status.text = statusKey == null ? string.Empty : LocalizationManager.I.Localize(statusKey);
         }
 
         private void OnBuy()
@@ -64,22 +79,24 @@ namespace UI.Windows.Shop
             {
                 case ShopBuyResult.Success:
                     session.SavePreparation();
-                    status.text = LocalizationManager.I.Localize("shop_purchased");
+                    statusKey = "shop_purchased";
                     break;
                 case ShopBuyResult.InventoryFull:
-                    status.text = LocalizationManager.I.Localize("shop_inventory_full");
+                    statusKey = "shop_inventory_full";
                     break;
                 case ShopBuyResult.NotEnoughMoney:
-                    status.text = LocalizationManager.I.Localize("shop_not_enough_money");
+                    statusKey = "shop_not_enough_money";
                     break;
                 default:
-                    status.text = LocalizationManager.I.Localize("shop_unavailable");
+                    statusKey = "shop_unavailable";
                     break;
             }
+            RefreshText();
         }
 
         private void OnDestroy()
         {
+            LocalizationManager.I.OnLocaleChanged -= RefreshText;
             trash.Dispose();
             Time.timeScale = defaultTimeScale;
         }

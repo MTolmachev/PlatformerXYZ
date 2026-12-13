@@ -38,6 +38,13 @@ namespace Creatures.Character
 
         [SerializeField] private SpawnComponent throwSpawner;
 
+        [Header("Dash")]
+        [SerializeField, Min(0f)] private float dashSpeed = 16f;
+        [SerializeField, Min(0f)] private float dashDuration = 0.16f;
+        private int dashSteps;
+        private float dashDirection;
+        private bool isDashing;
+
         [Header("Invisibility")]
         [SerializeField, Min(0f)] private float invisibilityDuration = 5f;
         [SerializeField, Range(0f, 1f)] private float invisibilityAlpha = 0.5f;
@@ -107,6 +114,29 @@ namespace Creatures.Character
             SetSpriteAlpha(invisibilityAlpha);
         }
 
+        public void Dash()
+        {
+            if (session == null || healthComponent.CurrentHealth <= 0 ||
+                dashSpeed <= 0f || dashDuration <= 0f ||
+                !session.PerksModel.TryUse("dash")) return;
+
+            dashDirection = FacingDirection;
+            dashSteps = Mathf.Max(1, Mathf.RoundToInt(dashDuration / Time.fixedDeltaTime));
+        }
+
+        protected override Vector2 GetMovementDirection(Vector2 inputDirection)
+        {
+            var wasDashing = isDashing;
+            isDashing = dashSteps > 0;
+            if (isDashing != wasDashing)
+                healthComponent.BlockDamageDuringDash = isDashing;
+
+            if (!isDashing) return inputDirection;
+
+            dashSteps--;
+            return new Vector2(dashDirection, 0f);
+        }
+
         private void Update()
         {
             if (invisibilityActive && !IsInvisible)
@@ -116,6 +146,12 @@ namespace Creatures.Character
         private void OnDisable()
         {
             EndInvisibility();
+            dashSteps = 0;
+            if (isDashing)
+            {
+                isDashing = false;
+                healthComponent.BlockDamageDuringDash = false;
+            }
         }
 
         private void EndInvisibility()
@@ -363,6 +399,8 @@ namespace Creatures.Character
 
         protected override float CalculateSpeed()
         {
+            if (isDashing) return dashSpeed;
+
             if (speedUpCooldown.IsReady)
                 additionalSpeed = 0f;
 

@@ -11,16 +11,12 @@ namespace UI.Windows.MainMenu
         
         public void OnShowSettings()
         {
-            var window = Resources.Load<GameObject>("UI/SettingsWindow");
-            var canvas = FindObjectOfType<Canvas>();
-            Instantiate(window, canvas.transform);
+            Utils.WindowUtils.CreateWindow("UI/SettingsWindow");
         }
 
         public void OnLanguages()
         {
-            var window = Resources.Load<GameObject>("UI/LocalizationWindow");
-            var canvas = FindObjectOfType<Canvas>();
-            Instantiate(window, canvas.transform);
+            Utils.WindowUtils.CreateWindow("UI/LocalizationWindow");
         }
 
         public void OnStartGame()

@@ -20,6 +20,7 @@ namespace Components.Health
         
         
         public int CurrentHealth { get; private set; }
+        public bool BlockDamageDuringDash { get; set; }
         public HealthChangeEvent OnChange => onChange;
         public UnityEvent OnDie => onDie;
 
@@ -40,7 +41,7 @@ namespace Components.Health
         }
         public void TakeDamage(int damage)
         {
-            if(!canTakeDamage) return;
+            if(!canTakeDamage || BlockDamageDuringDash) return;
             if(CurrentHealth <= 0) return;
 
             CurrentHealth = Mathf.Max(CurrentHealth - damage, 0);

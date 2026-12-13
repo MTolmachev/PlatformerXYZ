@@ -35,6 +35,7 @@ namespace UI.Windows.PlayerStats
 
             trash.Retain(session.StatsModel.Subscribe(OnStatsChanged));
             trash.Retain(upgradeButton.onClick.Subscribe(OnUpgrade));
+            LocalizationManager.I.OnLocaleChanged += OnStatsChanged;
 
             OnStatsChanged();
         }
@@ -78,6 +79,7 @@ namespace UI.Windows.PlayerStats
 
         private void OnDestroy()
         {
+            LocalizationManager.I.OnLocaleChanged -= OnStatsChanged;
             trash.Dispose();
         }
     }

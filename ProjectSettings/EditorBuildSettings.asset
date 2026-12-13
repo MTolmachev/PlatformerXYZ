@@ -15,18 +15,6 @@ EditorBuildSettings:
     path: Assets/Scenes/Level 2.unity
     guid: dd971687f144538469813050c9b700fd
   - enabled: 1
-    path: Assets/Scenes/Test.unity
-    guid: 7794e90e7cc2eb5499531b048524b0b7
-  - enabled: 1
-    path: Assets/Scenes/Hud.unity
-    guid: 910c7988b04d6ad499d4b1a3de230318
-  - enabled: 1
-    path: Assets/Scenes/LevelLoader.unity
-    guid: 6e678404df7cb734aadd8db132e1be8d
-  - enabled: 1
-    path: Assets/Scenes/Level5(Boss).unity
-    guid: 5f418cd2b206a4658b76e64aa8edbeef
-  - enabled: 1
     path: Assets/Scenes/Level 3.unity
     guid: ae6e80dc2903dcd4282118f04c009e9b
   - enabled: 1
@@ -35,6 +23,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SeashellArena.unity
     guid: b585656b91ca1d240bf3d8b30c79e42f
+  - enabled: 1
+    path: Assets/Scenes/LevelLoader.unity
+    guid: 6e678404df7cb734aadd8db132e1be8d
+  - enabled: 1
+    path: Assets/Scenes/Hud.unity
+    guid: 910c7988b04d6ad499d4b1a3de230318
+  - enabled: 0
+    path: Assets/Scenes/Level5(Boss).unity
+    guid: 5f418cd2b206a4658b76e64aa8edbeef
+  - enabled: 0
+    path: Assets/Scenes/Test.unity
+    guid: 7794e90e7cc2eb5499531b048524b0b7
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 8619825be30b1c04786d2a0b38eb85ca,
       type: 2}

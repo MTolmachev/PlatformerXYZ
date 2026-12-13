@@ -89,6 +89,14 @@ public class @HeroInputActions : IInputActionCollection, IDisposable
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """"
+                },
+                {
+                    ""name"": ""Dash"",
+                    ""type"": ""Button"",
+                    ""id"": ""d8affe24-ddf7-41e4-8e27-44c09481cf55"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """"
                 }
             ],
             ""bindings"": [
@@ -238,7 +246,7 @@ public class @HeroInputActions : IInputActionCollection, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""a6c1ff54-7e0c-4161-82c8-f83e3ccb2332"",
-                    ""path"": ""<Keyboard>/shift"",
+                    ""path"": ""<Keyboard>/rightShift"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -289,6 +297,17 @@ public class @HeroInputActions : IInputActionCollection, IDisposable
                     ""action"": ""UsePerk"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""516bc833-eade-4037-bb37-65a28e4c004d"",
+                    ""path"": ""<Keyboard>/leftShift"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Dash"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -306,6 +325,7 @@ public class @HeroInputActions : IInputActionCollection, IDisposable
         m_Hero_Pause = m_Hero.FindAction("Pause", throwIfNotFound: true);
         m_Hero_NextItem = m_Hero.FindAction("NextItem", throwIfNotFound: true);
         m_Hero_UsePerk = m_Hero.FindAction("UsePerk", throwIfNotFound: true);
+        m_Hero_Dash = m_Hero.FindAction("Dash", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -364,6 +384,7 @@ public class @HeroInputActions : IInputActionCollection, IDisposable
     private readonly InputAction m_Hero_Pause;
     private readonly InputAction m_Hero_NextItem;
     private readonly InputAction m_Hero_UsePerk;
+    private readonly InputAction m_Hero_Dash;
     public struct HeroActions
     {
         private @HeroInputActions m_Wrapper;
@@ -377,6 +398,7 @@ public class @HeroInputActions : IInputActionCollection, IDisposable
         public InputAction @Pause => m_Wrapper.m_Hero_Pause;
         public InputAction @NextItem => m_Wrapper.m_Hero_NextItem;
         public InputAction @UsePerk => m_Wrapper.m_Hero_UsePerk;
+        public InputAction @Dash => m_Wrapper.m_Hero_Dash;
         public InputActionMap Get() { return m_Wrapper.m_Hero; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -413,6 +435,9 @@ public class @HeroInputActions : IInputActionCollection, IDisposable
                 @UsePerk.started -= m_Wrapper.m_HeroActionsCallbackInterface.OnUsePerk;
                 @UsePerk.performed -= m_Wrapper.m_HeroActionsCallbackInterface.OnUsePerk;
                 @UsePerk.canceled -= m_Wrapper.m_HeroActionsCallbackInterface.OnUsePerk;
+                @Dash.started -= m_Wrapper.m_HeroActionsCallbackInterface.OnDash;
+                @Dash.performed -= m_Wrapper.m_HeroActionsCallbackInterface.OnDash;
+                @Dash.canceled -= m_Wrapper.m_HeroActionsCallbackInterface.OnDash;
             }
             m_Wrapper.m_HeroActionsCallbackInterface = instance;
             if (instance != null)
@@ -444,6 +469,9 @@ public class @HeroInputActions : IInputActionCollection, IDisposable
                 @UsePerk.started += instance.OnUsePerk;
                 @UsePerk.performed += instance.OnUsePerk;
                 @UsePerk.canceled += instance.OnUsePerk;
+                @Dash.started += instance.OnDash;
+                @Dash.performed += instance.OnDash;
+                @Dash.canceled += instance.OnDash;
             }
         }
     }
@@ -459,5 +487,6 @@ public class @HeroInputActions : IInputActionCollection, IDisposable
         void OnPause(InputAction.CallbackContext context);
         void OnNextItem(InputAction.CallbackContext context);
         void OnUsePerk(InputAction.CallbackContext context);
+        void OnDash(InputAction.CallbackContext context);
     }
 }

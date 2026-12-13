@@ -2779,8 +2779,9 @@ MonoBehaviour:
       _value: 20
     Perks:
       used:
-        _value: super-throw
+        _value: dash
       unlocked:
+      - dash
       - super-throw
       - invisibility
       - double-jump

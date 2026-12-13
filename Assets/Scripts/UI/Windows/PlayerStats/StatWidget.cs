@@ -45,13 +45,14 @@ namespace UI.Windows.PlayerStats
             icon.sprite = data.Icon;
             nameText.text = LocalizationManager.I.Localize(GetNameKey(data.Id));
 
+            var culture = CultureInfo.GetCultureInfo(LocalizationManager.I.LocaleKey);
             var currentLevel = statsModel.GetCurrentLevel(data.Id);
-            var current = statsModel.GetValue(data.Id, currentLevel).ToString(CultureInfo.InvariantCulture);
+            var current = statsModel.GetValue(data.Id, currentLevel).ToString(culture);
             currentValue.text = current;
 
             var hasNextLevel = statsModel.TryGetLevelDef(data.Id, currentLevel + 1, out var nextLevelDef);
             increaseValue.text = hasNextLevel
-                ? $"→ {nextLevelDef.Value.ToString(CultureInfo.InvariantCulture)}"
+                ? string.Format(LocalizationManager.I.Localize("stats_next_value"), nextLevelDef.Value.ToString(culture))
                 : LocalizationManager.I.Localize("stats_max");
             increaseValue.gameObject.SetActive(true);
             var maxLevel = Mathf.Max(1, data.Levels == null ? 0 : data.Levels.Length - 1);

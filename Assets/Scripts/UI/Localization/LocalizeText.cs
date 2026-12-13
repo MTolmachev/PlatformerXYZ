@@ -12,28 +12,29 @@ namespace UI.Localization
         [SerializeField] private bool capitalize;
 
         private Text text;
+
         private void Awake()
         {
             text = GetComponent<Text>();
-            
-            LocalizationManager.I.OnLocaleChanged += OnLocaleChanged;
-            Localize();
         }
 
-        private void OnLocaleChanged()
+        private void OnEnable()
         {
+            LocalizationManager.I.OnLocaleChanged += Localize;
             Localize();
         }
 
         private void Localize()
         {
             var localized = LocalizationManager.I.Localize(key);
-            text.text = capitalize ? localized.ToUpper() : localized;
+            localized = capitalize ? localized.ToUpperInvariant() : localized;
+            text.font = LocaleFont.Select();
+            text.text = localized;
         }
 
-        private void OnDestroy()
+        private void OnDisable()
         {
-            LocalizationManager.I.OnLocaleChanged -= OnLocaleChanged;
+            LocalizationManager.I.OnLocaleChanged -= Localize;
         }
     }
 }

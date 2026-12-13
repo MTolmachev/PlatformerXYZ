@@ -24,6 +24,7 @@ namespace Creatures
         [SerializeField] protected SpawnListComponent particles;
 
         private Vector2 direction;
+        protected float FacingDirection { get; private set; } = 1f;
         private float speedMultiplier = 1f;
         protected Rigidbody2D Rb;
         protected Animator Animator;
@@ -45,6 +46,8 @@ namespace Creatures
         public void SetDirection(Vector2 dir)
         {
             this.direction = dir;
+            if (dir.x != 0f)
+                FacingDirection = Mathf.Sign(dir.x);
         }
 
         public void SetSpeedMultiplier(float multiplier)
@@ -59,13 +62,19 @@ namespace Creatures
         
         private void FixedUpdate()
         {
-            Rb.velocity = new Vector2(direction.x * CalculateSpeed(), Rb.velocity.y);
+            var movement = GetMovementDirection(direction);
+            Rb.velocity = new Vector2(movement.x * CalculateSpeed(), Rb.velocity.y);
 
-            UpdateSpriteDirection(direction);
+            UpdateSpriteDirection(movement);
             
             Animator.SetBool(Grounded, IsGrounded());
             Animator.SetFloat(VerticalVelocity, Rb.velocity.y);
-            Animator.SetBool(IsRunning, direction.x != 0);
+            Animator.SetBool(IsRunning, movement.x != 0);
+        }
+
+        protected virtual Vector2 GetMovementDirection(Vector2 inputDirection)
+        {
+            return inputDirection;
         }
 
         protected virtual float CalculateSpeed()

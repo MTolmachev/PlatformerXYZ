@@ -19,15 +19,21 @@ MonoBehaviour:
     cooldown: 0
     isPassive: 1
     unlockHint: perk_unlock_checkpoint
+  - id: dash
+    icon: {fileID: 21300000, guid: 5773553d8bb548f6a0a62c11c3aadaf0, type: 3}
+    info: perk_dash_info
+    cooldown: 10
+    isPassive: 0
+    unlockHint: perk_unlock_level_1
   - id: super-throw
     icon: {fileID: 21300000, guid: c44e040974b0b4e1d9215f8214c58c14, type: 3}
     info: perk_super_throw_info
     cooldown: 20
     isPassive: 0
-    unlockHint: perk_unlock_level_1
+    unlockHint: perk_unlock_level_2
   - id: invisibility
     icon: {fileID: 21300000, guid: d1562eec4c08945c5a7bda1bed3ba9f2, type: 3}
     info: perk_invisibility_info
     cooldown: 20
     isPassive: 0
-    unlockHint: perk_unlock_level_2
+    unlockHint: perk_unlock_level_3
